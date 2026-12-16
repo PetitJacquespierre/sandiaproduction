@@ -955,16 +955,16 @@
                         </div>
                     </div>
 
-                    <!-- CUPÓN DE DESCUENTO / CORTESÍA -->
-                    <div id="xmas-cupon-box" style="background: rgba(57, 255, 20, 0.05); border: 1px dashed rgba(57, 255, 20, 0.35); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px;">
+                    <!-- CUPÓN DE DESCUENTO / CORTESÍA (SOLO VISIBLE CON LINK VIP VÁLIDO, NO EDITABLE) -->
+                    <div id="xmas-cupon-box" style="display: none; background: rgba(57, 255, 20, 0.05); border: 1px dashed rgba(57, 255, 20, 0.35); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px;">
                         <label for="xmas-input-cupon" style="font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700; color: #fff; margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: 0.8px;">
-                            ¿Tienes un cupón de descuento o cortesía? (Opcional)
+                            Cupón de Descuento Aplicado (No editable)
                         </label>
-                        <div style="display: flex; gap: 8px;">
-                            <input type="text" id="xmas-input-cupon" name="cupon" class="xmas-input" placeholder="Ingresa tu código VIP" style="text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">
-                            <button type="button" id="btn-aplicar-cupon-xmas" onclick="aplicarCuponXmas()" style="background: var(--xmas-neon); color: #050a15; font-family: 'JetBrains Mono', monospace; font-weight: 800; border: none; border-radius: 10px; padding: 0 16px; cursor: pointer; text-transform: uppercase; font-size: 0.78rem; white-space: nowrap;">
-                                Aplicar
-                            </button>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <input type="text" id="xmas-input-cupon" name="cupon" class="xmas-input" readonly style="text-transform: uppercase; font-family: 'JetBrains Mono', monospace; font-weight: 800; letter-spacing: 1px; color: var(--xmas-neon); background: rgba(57, 255, 20, 0.06); border-color: rgba(57, 255, 20, 0.35); cursor: not-allowed;">
+                            <span id="xmas-cupon-badge-lock" style="background: var(--xmas-neon); color: #050a15; font-family: 'JetBrains Mono', monospace; font-weight: 800; border-radius: 10px; padding: 13px 14px; text-transform: uppercase; font-size: 0.76rem; white-space: nowrap; user-select: none;">
+                                APLICADO
+                            </span>
                         </div>
                         <div id="xmas-cupon-msg" style="font-size: 0.8rem; margin-top: 8px; display: none; font-weight: 600;"></div>
                     </div>
@@ -1180,8 +1180,10 @@
                 msgEl.innerText = "Verificando cupón...";
             }
 
+            const cuponBox = document.getElementById("xmas-cupon-box");
             const res = await consultarEstadoCupon(codigo, "xmaseasyrun");
             if (res.valido) {
+                if (cuponBox) cuponBox.style.display = "block";
                 cuponXmasActivo = codigo;
                 cuponXmasInfo = res;
                 const pUSD = res.precioUSD !== undefined ? Number(res.precioUSD) : 0;
@@ -1197,16 +1199,14 @@
                         : `Cupón aplicado: tarifa actualizada a $${pUSD} USD.`;
                 }
             } else if (codigo === "RUNFREE" && res.razon === "NO_EXISTE") {
+                if (cuponBox) cuponBox.style.display = "block";
                 aplicarTarifaEspecialUI(4, "TARIFA EXCLUSIVA COMUNIDAD RUNFREE ACTIVADA • $4 USD (BCV)", "RUNFREE VIP • $4 USD", "RUNFREE");
                 if (msgEl) {
                     msgEl.style.color = "#39ff14";
                     msgEl.innerText = "Tarifa exclusiva Comunidad RUNFREE ($4 USD) aplicada.";
                 }
             } else {
-                if (msgEl) {
-                    msgEl.style.color = "#ef4444";
-                    msgEl.innerText = res.mensaje || "Cupón inválido o expirado.";
-                }
+                if (cuponBox) cuponBox.style.display = "none";
             }
         }
 

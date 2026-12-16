@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sandia-cache-v35';
+const CACHE_NAME = 'sandia-cache-v36';
 const urlsToCache = [
   './',
   './index.html',
