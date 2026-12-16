@@ -101,11 +101,11 @@
     window.addEventListener('resize', () => resizeCanvas(false), { passive: true });
 
     // 3. Copos de nieve
-    const targetFlakeCount = width < 768 ? 65 : 95;
+    const targetFlakeCount = width < 768 ? 32 : 48;
     const flakes = [];
 
     function createFlake(startTop) {
-        const radius = 1.2 + Math.random() * 2.8;
+        const radius = 0.9 + Math.random() * 2.0;
         return {
             x: Math.random() * width,
             y: startTop ? -Math.random() * 40 : Math.random() * height,
@@ -115,7 +115,7 @@
             swayPhase: Math.random() * Math.PI * 2,
             swaySpeed: 0.015 + Math.random() * 0.025,
             swayAmp: 0.25 + Math.random() * 0.55,
-            alpha: 0.45 + Math.random() * 0.5,
+            alpha: 0.18 + Math.random() * 0.34,
             kicked: false
         };
     }
@@ -372,7 +372,7 @@
     function depositSnow(x, r) {
         const maxH = getMaxPileHeight();
         const col = Math.max(0, Math.min(numBins - 1, Math.floor(x / BIN_W)));
-        const amount = 0.14 + r * 0.09;
+        const amount = 0.22 + r * 0.14;
 
         pile[col] = Math.min(maxH, pile[col] + amount);
         if (col > 0) pile[col - 1] = Math.min(maxH, pile[col - 1] + amount * 0.55);
@@ -613,12 +613,6 @@
                 ctx.beginPath();
                 ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
                 ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-                if (f.r > 2.6) {
-                    ctx.shadowColor = 'rgba(215, 240, 255, 0.7)';
-                    ctx.shadowBlur = 4;
-                } else {
-                    ctx.shadowBlur = 0;
-                }
                 ctx.fill();
             }
         }
