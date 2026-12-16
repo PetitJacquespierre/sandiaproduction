@@ -82,7 +82,7 @@
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
         "validFrom": "2026-12-15T00:00:00-04:00",
-        "description": "Inscripción Oficial XMAS EASY RUN 5K — $5 USD General / $4 USD Comunidad RUNFREE (Tasa BCV)"
+        "description": "Inscripción Oficial XMAS EASY RUN 5K — $5 USD (Tasa BCV)"
       }
     }
     </script>
@@ -887,28 +887,16 @@
             <div class="xmas-card">
                 <div class="xmas-form-header">
                     <h2 class="xmas-form-title">Formulario de Registro</h2>
-                    <span class="xmas-free-badge">$5 USD • RUNFREE $4</span>
+                    <span class="xmas-free-badge" id="xmas-badge-tarifa">Inscripción $5 USD</span>
                 </div>
 
                 <p class="xmas-form-desc">
-                    Completa tu inscripción oficial en la XMAS EASY RUN 5K a tasa oficial BCV. Selecciona tu categoría, realiza tu pago y reporta la referencia abajo.
+                    Completa tu inscripción oficial en la XMAS EASY RUN 5K a tasa oficial BCV. Realiza tu Pago Móvil y reporta la referencia abajo.
                 </p>
 
-                <!-- SELECTOR DE TARIFA ($5 GENERAL / $4 RUNFREE) -->
-                <div id="selector-tarifa-xmas">
-                    <label style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #cbd5e1; margin-bottom: 8px;">
-                        Selecciona tu Tarifa (Tasa BCV)
-                    </label>
-                    <div class="xmas-tariff-grid">
-                        <button type="button" id="btn-tarifa-general" class="xmas-tariff-btn active" onclick="cambiarTarifaXmas('general')">
-                            <span class="xmas-tariff-title">General</span>
-                            <span class="xmas-tariff-price">$5 USD</span>
-                        </button>
-                        <button type="button" id="btn-tarifa-runfree" class="xmas-tariff-btn" onclick="cambiarTarifaXmas('runfree')">
-                            <span class="xmas-tariff-title">Comunidad RUNFREE</span>
-                            <span class="xmas-tariff-price">$4 USD</span>
-                        </button>
-                    </div>
+                <!-- BANNER EXCLUSIVO COMUNIDAD RUNFREE (SOLO VISIBLE CON LINK VIP) -->
+                <div id="xmas-runfree-vip-banner" style="display: none; background: rgba(57, 255, 20, 0.1); border: 1px solid var(--xmas-neon); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 800; color: var(--xmas-neon); letter-spacing: 0.6px;">
+                    TARIFA EXCLUSIVA COMUNIDAD RUNFREE ACTIVADA • $4 USD (BCV)
                 </div>
 
                 <!-- CALCULADORA BCV EN VIVO Y DATOS DE PAGO MÓVIL -->
@@ -961,7 +949,7 @@
                         <label for="xmas-team">¿Perteneces a algún Team o Club?</label>
                         <input type="text" id="xmas-team" name="team" class="xmas-input" placeholder="Ej. RUNFREE / GSG / Independiente">
                         <div class="xmas-team-chips">
-                            <button type="button" class="xmas-chip-btn" onclick="elegirTeamXmas('RUNFREE')">RUNFREE ($4)</button>
+                            <button type="button" class="xmas-chip-btn" onclick="elegirTeamXmas('RUNFREE')">RUNFREE</button>
                             <button type="button" class="xmas-chip-btn" onclick="elegirTeamXmas('GSG Gold Star Gym')">GSG Gold Star Gym</button>
                             <button type="button" class="xmas-chip-btn" onclick="elegirTeamXmas('Independiente')">Independiente</button>
                         </div>
@@ -1086,10 +1074,24 @@
         setInterval(updateXmasCountdown, 1000);
         updateXmasCountdown();
 
-        // 2. TARIFAS ($5 GENERAL / $4 RUNFREE), TASA BCV EN VIVO Y CHIPS
+        // 2. TARIFA GENERAL ($5) Y LINK EXCLUSIVO RUNFREE ($4), TASA BCV EN VIVO Y CHIPS
         const URL_API_BCV = "/api/bcv";
         let tasaRespaldoXmas = 914.02;
-        let tarifaActualXmas = "general"; // 'general' ($5) | 'runfree' ($4)
+
+        const xmasParams = new URLSearchParams(window.location.search);
+        const esLinkRunfree = ["vip", "descuento", "comunidad", "code"].some(k =>
+            (xmasParams.get(k) || "").toLowerCase().includes("runfree")
+        );
+        let tarifaActualXmas = esLinkRunfree ? "runfree" : "general";
+
+        if (esLinkRunfree) {
+            const vipBanner = document.getElementById("xmas-runfree-vip-banner");
+            const badgeTarifa = document.getElementById("xmas-badge-tarifa");
+            const teamInput = document.getElementById("xmas-team");
+            if (vipBanner) vipBanner.style.display = "block";
+            if (badgeTarifa) badgeTarifa.innerText = "RUNFREE VIP • $4 USD";
+            if (teamInput && !teamInput.value.trim()) teamInput.value = "RUNFREE";
+        }
 
         function formatVEXmas(num) {
             return new Intl.NumberFormat("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(num);
@@ -1203,11 +1205,8 @@
             if (!input) return;
             input.value = nombreTeam;
             document.querySelectorAll(".xmas-chip-btn").forEach(btn => {
-                btn.classList.toggle("active", btn.innerText.includes(nombreTeam));
+                btn.classList.toggle("active", btn.innerText.trim() === nombreTeam);
             });
-            if (nombreTeam === "RUNFREE") {
-                cambiarTarifaXmas("runfree");
-            }
             input.focus();
         }
 
