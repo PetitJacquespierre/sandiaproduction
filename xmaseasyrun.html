@@ -78,11 +78,11 @@
       "offers": {
         "@type": "Offer",
         "url": "https://www.sandiaproduction.com/xmaseasyrun.html",
-        "price": "0.00",
+        "price": "5.00",
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
         "validFrom": "2026-12-15T00:00:00-04:00",
-        "description": "Registro Oficial XMAS EASY RUN 5K — Todos al mismo ritmo"
+        "description": "Inscripción Oficial XMAS EASY RUN 5K — $5 USD General / $4 USD Comunidad RUNFREE (Tasa BCV)"
       }
     }
     </script>
@@ -640,6 +640,119 @@
             flex-direction: column;
             gap: 10px;
         }
+
+        /* TARIFAS Y PAGO MÓVIL BCV */
+        .xmas-tariff-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .xmas-tariff-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #cbd5e1;
+            border-radius: 12px;
+            padding: 12px 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.22s ease;
+        }
+
+        .xmas-tariff-btn.active {
+            background: rgba(57, 255, 20, 0.12);
+            border: 2px solid var(--xmas-neon);
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(57, 255, 20, 0.18);
+        }
+
+        .xmas-tariff-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .xmas-tariff-price {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--xmas-neon);
+        }
+
+        .xmas-bcv-box {
+            background: rgba(5, 10, 21, 0.72);
+            border: 1px solid rgba(57, 255, 20, 0.25);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .xmas-bcv-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .xmas-bcv-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--xmas-neon);
+        }
+
+        .xmas-copy-btn {
+            background: var(--xmas-neon);
+            color: #050a15;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .xmas-ves-amount {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(1.65rem, 4vw, 2.15rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .xmas-ves-currency {
+            color: var(--xmas-neon);
+            font-size: 1rem;
+            margin-left: 4px;
+        }
+
+        .xmas-ves-sub {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        .xmas-bank-details {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            line-height: 1.65;
+            color: #e2e8f0;
+        }
     </style>
 </head>
 <body>
@@ -774,12 +887,46 @@
             <div class="xmas-card">
                 <div class="xmas-form-header">
                     <h2 class="xmas-form-title">Formulario de Registro</h2>
-                    <span class="xmas-free-badge">Acceso Gratuito</span>
+                    <span class="xmas-free-badge">$5 USD • RUNFREE $4</span>
                 </div>
 
                 <p class="xmas-form-desc">
-                    Completa tus datos oficiales para asegurar tu cupo en la XMAS EASY RUN 5K. Este registro queda guardado en la lista oficial de Sandía Production y RUNFREE para la logística de hidratación y refrigerio.
+                    Completa tu inscripción oficial en la XMAS EASY RUN 5K a tasa oficial BCV. Selecciona tu categoría, realiza tu pago y reporta la referencia abajo.
                 </p>
+
+                <!-- SELECTOR DE TARIFA ($5 GENERAL / $4 RUNFREE) -->
+                <div id="selector-tarifa-xmas">
+                    <label style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #cbd5e1; margin-bottom: 8px;">
+                        Selecciona tu Tarifa (Tasa BCV)
+                    </label>
+                    <div class="xmas-tariff-grid">
+                        <button type="button" id="btn-tarifa-general" class="xmas-tariff-btn active" onclick="cambiarTarifaXmas('general')">
+                            <span class="xmas-tariff-title">General</span>
+                            <span class="xmas-tariff-price">$5 USD</span>
+                        </button>
+                        <button type="button" id="btn-tarifa-runfree" class="xmas-tariff-btn" onclick="cambiarTarifaXmas('runfree')">
+                            <span class="xmas-tariff-title">Comunidad RUNFREE</span>
+                            <span class="xmas-tariff-price">$4 USD</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CALCULADORA BCV EN VIVO Y DATOS DE PAGO MÓVIL -->
+                <div class="xmas-bcv-box" id="xmas-rate-box">
+                    <div class="xmas-bcv-top">
+                        <span class="xmas-bcv-label">Datos de Pago Móvil (BCV)</span>
+                        <button type="button" class="xmas-copy-btn" onclick="copyXmasPaymentData()">Copiar Datos de Pago</button>
+                    </div>
+                    <div class="xmas-ves-amount" id="xmas-monto-ves">0,00<span class="xmas-ves-currency">Bs</span></div>
+                    <div class="xmas-ves-sub" id="xmas-detalle-usd">
+                        Equivalente a <strong>$5 USD</strong> (Tasa BCV Oficial: <span id="xmas-tasa-bcv">0,00</span> Bs)
+                    </div>
+                    <div class="xmas-bank-details" id="xmas-pago-datos">
+                        <div><strong>Banco:</strong> <span id="xmas-pago-banco">PROVINCIAL (0108)</span></div>
+                        <div><strong>Cédula / RIF:</strong> <span id="xmas-pago-cedula">18.698.675</span></div>
+                        <div><strong>Teléfono:</strong> <span id="xmas-pago-tlf">0412-6574354</span></div>
+                    </div>
+                </div>
 
                 <form id="form-xmas">
                     <!-- CAMPO TRAMPA HONEYPOT ANTI-SPAM -->
@@ -814,10 +961,31 @@
                         <label for="xmas-team">¿Perteneces a algún Team o Club?</label>
                         <input type="text" id="xmas-team" name="team" class="xmas-input" placeholder="Ej. RUNFREE / GSG / Independiente">
                         <div class="xmas-team-chips">
-                            <button type="button" class="xmas-chip-btn" onclick="elegirTeamXmas('RUNFREE')">RUNFREE</button>
+                            <button type="button" class="xmas-chip-btn" onclick="elegirTeamXmas('RUNFREE')">RUNFREE ($4)</button>
                             <button type="button" class="xmas-chip-btn" onclick="elegirTeamXmas('GSG Gold Star Gym')">GSG Gold Star Gym</button>
                             <button type="button" class="xmas-chip-btn" onclick="elegirTeamXmas('Independiente')">Independiente</button>
                         </div>
+                    </div>
+
+                    <div class="xmas-form-row">
+                        <div class="xmas-form-group">
+                            <label for="xmas-metodo-pago">Método de Pago</label>
+                            <select id="xmas-metodo-pago" name="metodo_pago" class="xmas-input" required>
+                                <option value="Pago Móvil" selected>Pago Móvil</option>
+                                <option value="Efectivo Divisas">Efectivo Divisas ($)</option>
+                                <option value="USDT">USDT (Binance)</option>
+                            </select>
+                        </div>
+
+                        <div class="xmas-form-group">
+                            <label for="xmas-referencia">Número de Referencia</label>
+                            <input type="text" id="xmas-referencia" name="referencia_ref" class="xmas-input" placeholder="Últimos 6 dígitos o 'Efectivo'" required>
+                        </div>
+                    </div>
+
+                    <div class="xmas-form-group">
+                        <label for="xmas-monto">Monto Pagado (Calculado BCV)</label>
+                        <input type="text" id="xmas-monto" name="monto_pago" class="xmas-input" placeholder="0,00 Bs" required>
                     </div>
 
                     <button type="submit" id="btn-submit-xmas" class="xmas-submit-btn">
@@ -918,14 +1086,128 @@
         setInterval(updateXmasCountdown, 1000);
         updateXmasCountdown();
 
-        // 2. CHIPS DE TEAM
+        // 2. TARIFAS ($5 GENERAL / $4 RUNFREE), TASA BCV EN VIVO Y CHIPS
+        const URL_API_BCV = "/api/bcv";
+        let tasaRespaldoXmas = 914.02;
+        let tarifaActualXmas = "general"; // 'general' ($5) | 'runfree' ($4)
+
+        function formatVEXmas(num) {
+            return new Intl.NumberFormat("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(num);
+        }
+
+        function obtenerTasaXmas() {
+            let tasa = tasaRespaldoXmas;
+            try {
+                const cached = sessionStorage.getItem("tasaBCV_direct_v3");
+                const cachedTime = sessionStorage.getItem("tasaBCVTime_direct_v3");
+                if (cached && cachedTime && (Date.now() - parseInt(cachedTime, 10)) < 30 * 60 * 1000) {
+                    const d = JSON.parse(cached);
+                    if (d && d.usd && !isNaN(d.usd) && parseFloat(d.usd) > 0) {
+                        tasa = parseFloat(d.usd);
+                    }
+                }
+            } catch (_) {}
+            return tasa;
+        }
+
+        function getPrecioUSDXmas() {
+            return tarifaActualXmas === "runfree" ? 4 : 5;
+        }
+
+        function actualizarMontosXmas() {
+            const tasa = obtenerTasaXmas();
+            const usd = getPrecioUSDXmas();
+            const totalVes = tasa * usd;
+
+            const elVes = document.getElementById("xmas-monto-ves");
+            const elDet = document.getElementById("xmas-detalle-usd");
+            const elMetodo = document.getElementById("xmas-metodo-pago");
+            const elMontoInput = document.getElementById("xmas-monto");
+
+            if (elVes) {
+                elVes.innerHTML = `${formatVEXmas(totalVes)}<span class="xmas-ves-currency">Bs</span>`;
+            }
+            if (elDet) {
+                const etiqueta = tarifaActualXmas === "runfree" ? "Comunidad RUNFREE" : "General";
+                elDet.innerHTML = `Equivalente a <strong>$${usd} USD</strong> (${etiqueta} • Tasa BCV: <span id="xmas-tasa-bcv">${formatVEXmas(tasa)}</span> Bs)`;
+            }
+            if (elMontoInput && elMetodo) {
+                if (elMetodo.value === "Pago Móvil") {
+                    elMontoInput.value = `${formatVEXmas(totalVes)} Bs`;
+                } else {
+                    elMontoInput.value = `$${usd} USD`;
+                }
+            }
+        }
+
+        function cambiarTarifaXmas(tarifa) {
+            tarifaActualXmas = tarifa === "runfree" ? "runfree" : "general";
+            const btnGen = document.getElementById("btn-tarifa-general");
+            const btnRf = document.getElementById("btn-tarifa-runfree");
+            if (btnGen) btnGen.classList.toggle("active", tarifaActualXmas === "general");
+            if (btnRf) btnRf.classList.toggle("active", tarifaActualXmas === "runfree");
+
+            const teamInput = document.getElementById("xmas-team");
+            if (tarifaActualXmas === "runfree" && teamInput && !teamInput.value.trim()) {
+                teamInput.value = "RUNFREE";
+            }
+            actualizarMontosXmas();
+        }
+
+        function copyXmasPaymentData() {
+            const banco = document.getElementById("xmas-pago-banco")?.innerText || "PROVINCIAL (0108)";
+            const cedula = document.getElementById("xmas-pago-cedula")?.innerText || "18.698.675";
+            const tlf = document.getElementById("xmas-pago-tlf")?.innerText || "0412-6574354";
+            const monto = document.getElementById("xmas-monto-ves")?.innerText || "";
+            const fullData = `Banco: ${banco}\nCédula: ${cedula}\nTeléfono: ${tlf}\nMonto: ${monto}`;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullData).catch(() => {});
+            }
+            if (window.showToast) {
+                window.showToast("¡Datos de Pago Móvil copiados!", "rgba(16, 185, 129, 0.95)");
+            } else {
+                alert("¡Datos de Pago Móvil copiados al portapapeles!");
+            }
+        }
+
+        async function consultarTasaBCVXmas() {
+            actualizarMontosXmas();
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 5000);
+                const res = await fetch(`${URL_API_BCV}?t=${Date.now()}`, { signal: controller.signal });
+                clearTimeout(timer);
+                if (res.ok) {
+                    const datos = await res.json();
+                    if (datos && datos.usd && !isNaN(datos.usd) && parseFloat(datos.usd) > 0) {
+                        tasaRespaldoXmas = parseFloat(datos.usd);
+                        sessionStorage.setItem("tasaBCV_direct_v3", JSON.stringify(datos));
+                        sessionStorage.setItem("tasaBCVTime_direct_v3", Date.now().toString());
+                    }
+                }
+            } catch (err) {
+                console.warn("Usando tasa BCV de respaldo local:", err);
+            }
+            actualizarMontosXmas();
+        }
+
+        consultarTasaBCVXmas();
+        const selectMetodoXmas = document.getElementById("xmas-metodo-pago");
+        if (selectMetodoXmas) {
+            selectMetodoXmas.addEventListener("change", actualizarMontosXmas);
+        }
+
         function elegirTeamXmas(nombreTeam) {
             const input = document.getElementById("xmas-team");
             if (!input) return;
             input.value = nombreTeam;
             document.querySelectorAll(".xmas-chip-btn").forEach(btn => {
-                btn.classList.toggle("active", btn.innerText.trim() === nombreTeam);
+                btn.classList.toggle("active", btn.innerText.includes(nombreTeam));
             });
+            if (nombreTeam === "RUNFREE") {
+                cambiarTarifaXmas("runfree");
+            }
             input.focus();
         }
 
@@ -962,10 +1244,13 @@
                 const telefono = document.getElementById("xmas-telefono").value.trim();
                 const email = document.getElementById("xmas-email").value.trim();
                 const team = document.getElementById("xmas-team").value.trim() || "Independiente";
+                const metodoPago = document.getElementById("xmas-metodo-pago").value;
+                const referencia = document.getElementById("xmas-referencia").value.trim();
+                const monto = document.getElementById("xmas-monto").value.trim();
 
-                if (!cedula || !nombre || !telefono || !email) {
+                if (!cedula || !nombre || !telefono || !email || !metodoPago || !referencia || !monto) {
                     if (window.showToast) {
-                        window.showToast("Por favor completa todos los campos obligatorios.", "rgba(230, 32, 53, 0.95)");
+                        window.showToast("Por favor completa todos los campos y datos de pago.", "rgba(230, 32, 53, 0.95)");
                     }
                     return;
                 }
@@ -974,6 +1259,7 @@
                 btnSubmitXmas.disabled = true;
                 btnSubmitXmas.innerText = "Registrando corredor...";
 
+                const tarifaLabel = tarifaActualXmas === "runfree" ? "RUNFREE $4" : "General $5";
                 const payload = {
                     evento: "XMAS Easy Run 5K",
                     pestana: "XMAS Easy Run 5K",
@@ -982,9 +1268,9 @@
                     telefono: telefono,
                     email: email,
                     team: team,
-                    metodo_pago: "REGISTRO GRATUITO",
-                    referencia_ref: "N/A",
-                    monto_pago: "0 USD"
+                    metodo_pago: `${metodoPago} (${tarifaLabel})`,
+                    referencia_ref: referencia,
+                    monto_pago: monto
                 };
 
                 try {
@@ -998,6 +1284,7 @@
                     document.getElementById("modal-xmas-name").innerText = nombre;
                     document.getElementById("modal-confirmado-xmas").classList.add("active");
                     formXmas.reset();
+                    actualizarMontosXmas();
                     document.querySelectorAll(".xmas-chip-btn").forEach(b => b.classList.remove("active"));
                 } catch (err) {
                     console.error("Error enviando registro XMAS:", err);
