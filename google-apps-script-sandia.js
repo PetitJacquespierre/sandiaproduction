@@ -99,6 +99,9 @@ function doPost(e) {
     if (evRaw.indexOf("carol") !== -1 || evRaw.indexOf("cumple") !== -1 || evRaw.indexOf("brilla") !== -1) {
       nombrePestana = "Cumple Carol 3K";
       eventoName = "Brilla en la Ruta - Cumpleaños Carol 3K";
+    } else if (evRaw.indexOf("xmas") !== -1 || evRaw.indexOf("easy") !== -1) {
+      nombrePestana = "XMAS Easy Run 5K";
+      eventoName = "XMAS EASY RUN 5K";
     } else if (evRaw.indexOf("rotary") !== -1 || evRaw.indexOf("polio") !== -1) {
       nombrePestana = "Rotary 2da";
       eventoName = "2da Carrera Caminata 5K End Polio Now";
@@ -114,8 +117,22 @@ function doPost(e) {
     if (!sheet && nombrePestana === "Cumple Carol 3K") {
       sheet = ss.insertSheet("Cumple Carol 3K");
       sheet.appendRow(["#", "Nombre y Apellido", "Teléfono", "Team"]);
+    } else if (!sheet && nombrePestana === "XMAS Easy Run 5K") {
+      sheet = ss.insertSheet("XMAS Easy Run 5K");
+      sheet.appendRow(["Fecha Registro", "Dorsal", "Cédula", "Nombre y Apellido", "WhatsApp", "Email", "Team / Club", "Método de Pago", "Referencia", "Monto"]);
     }
     sheet = sheet || ss.getSheets()[0];
+
+    // 🔒 CANDADO 2 (BACKEND APPS SCRIPT) PARA XMAS EASY RUN 5K
+    if (nombrePestana === "XMAS Easy Run 5K") {
+      var INSCRIPCIONES_XMAS_CERRADAS = false;
+      if (INSCRIPCIONES_XMAS_CERRADAS) {
+        return ContentService.createTextOutput(JSON.stringify({
+          "status": "closed",
+          "message": "Las inscripciones para XMAS EASY RUN 5K han cerrado oficialmente."
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+    }
 
     // =========================================================================
     // CASO 1: CUMPLEAÑOS DE CAROL (COLUMNA A: CONTADOR 1, 2, 3...)

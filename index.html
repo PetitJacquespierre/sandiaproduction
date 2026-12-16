@@ -871,6 +871,28 @@
             const pasadosContainer = document.getElementById('contenedor-pasados');
             if (!todosLosEventos || todosLosEventos.length === 0) return;
 
+            // Asegurar que XMAS EASY RUN 5K (evento propio Sandía) esté presente en el carrusel activo
+            const tieneXmas = todosLosEventos.some(e => {
+                const t = (e.titulo || '').toUpperCase();
+                return t.includes('XMAS') || t.includes('EASY RUN');
+            });
+            if (!tieneXmas) {
+                todosLosEventos.push({
+                    titulo: "XMAS EASY RUN 5K",
+                    dia: "24",
+                    mes: "DIC",
+                    ubicacion: "C.C. Las Virtudes / 6:00 AM",
+                    imagen: "xmaseasyrun.jpg",
+                    enlace: "xmaseasyrun.html",
+                    textoBoton: "Registrarme Ahora",
+                    estado: "ACTIVO",
+                    activo: "SI",
+                    categoria: "SANDIA",
+                    orden: 0,
+                    destacado_index: true
+                });
+            }
+
             // Asegurar que Santa Run 5K Copa Ford Pro esté presente en el carrusel activo
             const tieneSanta = todosLosEventos.some(e => (e.titulo || '').toUpperCase().includes('SANTA') || (e.titulo || '').toUpperCase().includes('FORD'));
             if (!tieneSanta) {
@@ -943,8 +965,8 @@
                 const titA = (a.eventoData.titulo || '').toLowerCase();
                 const titB = (b.eventoData.titulo || '').toLowerCase();
                 
-                const esSandiaA = catA.includes('SANDIA') || titA.includes('horror') || titA.includes('coffee run') || titA.includes('sandía');
-                const esSandiaB = catB.includes('SANDIA') || titB.includes('horror') || titB.includes('coffee run') || titB.includes('sandía');
+                const esSandiaA = catA.includes('SANDIA') || titA.includes('xmas') || titA.includes('easy run') || titA.includes('horror') || titA.includes('coffee run') || titA.includes('sandía');
+                const esSandiaB = catB.includes('SANDIA') || titB.includes('xmas') || titB.includes('easy run') || titB.includes('horror') || titB.includes('coffee run') || titB.includes('sandía');
 
                 if (esSandiaA && !esSandiaB) return -1;
                 if (!esSandiaA && esSandiaB) return 1;

@@ -409,6 +409,26 @@
                     });
                 }
 
+                const tieneXmas = eventosData.some(e => {
+                    const t = (e.titulo || '').toUpperCase();
+                    return t.includes('XMAS') || t.includes('EASY RUN');
+                });
+                if (!tieneXmas) {
+                    eventosData.push({
+                        titulo: "XMAS EASY RUN 5K",
+                        dia: "24",
+                        mes: "DIC",
+                        ubicacion: "C.C. Las Virtudes, Punto Fijo / 6:00 AM",
+                        categoria: "sandia",
+                        etiqueta: "Sandía / Navidad",
+                        imagen: "xmaseasyrun.jpg",
+                        enlace: "xmaseasyrun.html",
+                        textoBoton: "REGISTRARME",
+                        activo: "SI",
+                        estado: "ACTIVO"
+                    });
+                }
+
                 const tieneChivacoa = eventosData.some(e => {
                     const t = (e.titulo || '').toUpperCase();
                     return t.includes('CHIVACOA') || t.includes('CHINITA');
@@ -437,10 +457,11 @@
 
                 eventosData.forEach(ev => {
                     const titUpper = (ev.titulo || '').toUpperCase();
+                    const esXmas = titUpper.includes('XMAS') || titUpper.includes('EASY RUN');
                     const esSanta = titUpper.includes('SANTA') || titUpper.includes('FORD');
                     const esChivacoa = titUpper.includes('CHIVACOA') || titUpper.includes('CHINITA');
 
-                    if (esSanta || esChivacoa) {
+                    if (esXmas || esSanta || esChivacoa) {
                         if (esChivacoa) {
                             ev.titulo = "Chivacoa 10K 2026";
                             ev.etiqueta = "Yaracuy";
@@ -448,7 +469,7 @@
                         }
                         ev.estado = 'ACTIVO';
                         ev.activo = 'SI';
-                        ev.textoBoton = 'INSCRIBIRME';
+                        ev.textoBoton = esXmas ? 'REGISTRARME' : 'INSCRIBIRME';
                         eventosActivos.push(ev);
                     } else {
                         // TODAS las demás carreras van a Eventos Realizados (completadas)
