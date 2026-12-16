@@ -1,10 +1,11 @@
-const CACHE_NAME = 'sandia-cache-v24';
+const CACHE_NAME = 'sandia-cache-v25';
 const urlsToCache = [
   './',
   './index.html',
   './style.css',
   './main.js',
   './navidad.js',
+  './img/runfreenavidad.png',
   './img/Isotipo.png',
   './img/Logo1.png'
 ];

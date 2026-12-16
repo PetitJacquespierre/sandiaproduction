@@ -62,7 +62,7 @@
     let pile = new Float32Array(numBins);
 
     function getMaxPileHeight() {
-        return width < 768 ? 36 : 44;
+        return width < 768 ? 32 : 38;
     }
 
     function seedInitialDusting(arr) {
@@ -276,11 +276,120 @@
     function depositSnow(x, r) {
         const maxH = getMaxPileHeight();
         const col = Math.max(0, Math.min(numBins - 1, Math.floor(x / BIN_W)));
-        const amount = 0.45 + r * 0.28;
+        const amount = 0.14 + r * 0.09;
 
         pile[col] = Math.min(maxH, pile[col] + amount);
         if (col > 0) pile[col - 1] = Math.min(maxH, pile[col - 1] + amount * 0.55);
         if (col < numBins - 1) pile[col + 1] = Math.min(maxH, pile[col + 1] + amount * 0.55);
+    }
+
+    // 5b. Mascota RunFree Quitanieves (limpia el banco cuando sube demasiado)
+    const plowImg = new Image();
+    plowImg.src = 'img/runfreenavidad.png';
+
+    const plow = {
+        active: false,
+        x: -140,
+        phase: 0,
+        size: 108,
+        speed: 3.4,
+        lastSweepAt: 0
+    };
+
+    const spray = [];
+
+    function startPlow() {
+        if (plow.active) return;
+        if (!plowImg.complete || plowImg.naturalWidth === 0) return;
+
+        plow.size = width < 768 ? 88 : 114;
+        plow.speed = width < 768 ? 2.6 : 3.4;
+        plow.x = -plow.size;
+        plow.phase = 0;
+        plow.active = true;
+    }
+
+    window.triggerSandiaPlow = startPlow;
+
+    function maybeTriggerPlow() {
+        if (plow.active) return;
+        if (!plowImg.complete || plowImg.naturalWidth === 0) return;
+
+        const now = performance.now();
+        if (now - plow.lastSweepAt < 14000) return;
+
+        let sum = 0;
+        for (let i = 0; i < numBins; i++) sum += pile[i];
+        const avg = sum / numBins;
+        const threshold = width < 768 ? 16 : 19;
+
+        if (avg >= threshold) {
+            startPlow();
+        }
+    }
+
+    function updateAndDrawPlow() {
+        if (!plow.active) return;
+
+        plow.x += plow.speed;
+        plow.phase += 1;
+
+        const shovelX = plow.x + plow.size * 0.84;
+        const startCol = Math.max(0, Math.floor((shovelX - 18) / BIN_W));
+        const endCol = Math.min(numBins - 1, Math.ceil((shovelX + 6) / BIN_W));
+
+        for (let c = startCol; c <= endCol; c++) {
+            const clearedH = pile[c];
+            if (clearedH > 3.0 && spray.length < 70 && Math.random() < 0.65) {
+                spray.push({
+                    x: shovelX + (Math.random() - 0.5) * 8,
+                    y: height - clearedH,
+                    vx: 1.6 + Math.random() * 2.6,
+                    vy: -(1.8 + Math.random() * 2.4),
+                    r: 1.5 + Math.random() * 2.0,
+                    alpha: 0.9
+                });
+            }
+            pile[c] = Math.min(pile[c], 1.5);
+        }
+
+        const bobY = Math.abs(Math.sin(plow.phase * 0.22)) * -5;
+        const tiltAngle = Math.sin(plow.phase * 0.22) * 0.055 + 0.04;
+        const drawX = plow.x + plow.size * 0.5;
+        const drawY = height - plow.size * 0.5 + 6 + bobY;
+
+        ctx.save();
+        ctx.translate(drawX, drawY);
+        ctx.rotate(tiltAngle);
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+        ctx.shadowBlur = 10;
+        ctx.drawImage(plowImg, -plow.size * 0.5, -plow.size * 0.5, plow.size, plow.size);
+        ctx.restore();
+
+        if (plow.x > width + plow.size * 0.4) {
+            plow.active = false;
+            plow.lastSweepAt = performance.now();
+        }
+    }
+
+    function updateAndDrawSpray() {
+        for (let i = spray.length - 1; i >= 0; i--) {
+            const p = spray[i];
+            p.vy += 0.14;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.alpha -= 0.025;
+
+            if (p.alpha <= 0 || p.y > height + 10) {
+                spray.splice(i, 1);
+                continue;
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+            ctx.fill();
+        }
     }
 
     function drawSnowbank() {
@@ -398,8 +507,11 @@
         }
 
         ctx.shadowBlur = 0;
+        maybeTriggerPlow();
         updateSnowPile();
         drawSnowbank();
+        updateAndDrawPlow();
+        updateAndDrawSpray();
 
         rafId = requestAnimationFrame(frame);
     }
