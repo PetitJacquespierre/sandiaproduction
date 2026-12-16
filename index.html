@@ -893,6 +893,9 @@
                 });
             }
 
+            eventosActivosGlobal = [];
+            let pasadosArray = [];
+
             todosLosEventos.forEach(evento => {
                 const titUpper = (evento.titulo || '').toUpperCase();
                 const catUpper = (evento.categoria || '').toUpperCase();
