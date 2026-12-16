@@ -1046,7 +1046,7 @@ select.form-control option { background-color: var(--color-fondo-menu); color: #
     z-index: 1450;
 }
 
-#navidad-gyro-btn {
+#navidad-plow-btn {
     position: fixed;
     bottom: 18px;
     left: 16px;
@@ -1063,9 +1063,14 @@ select.form-control option { background-color: var(--color-fondo-menu); color: #
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
 }
 
-#navidad-gyro-btn:active {
+#navidad-plow-btn:active {
     transform: scale(0.96);
+}
+
+#navidad-plow-btn.is-sweeping {
+    opacity: 0.6;
+    pointer-events: none;
 }

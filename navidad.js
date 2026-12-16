@@ -178,20 +178,26 @@
         window.addEventListener('devicemotion', handleMotion, { passive: true });
     }
 
-    // Soporte iOS 13+ (requiere gesto del usuario para giroscopio)
+    // Soporte iOS 13+ (requiere gesto del usuario para giroscopio) + botón manual de limpieza
     const needsIOSPermission =
         typeof DeviceOrientationEvent !== 'undefined' &&
         typeof DeviceOrientationEvent.requestPermission === 'function';
+    let iosSensorsRequested = false;
 
-    if (needsIOSPermission) {
-        const btn = document.createElement('button');
-        btn.id = 'navidad-gyro-btn';
-        btn.type = 'button';
-        btn.textContent = '❄️ Mover nieve';
-        btn.setAttribute('aria-label', 'Activar sensor para mover la nieve al inclinar el teléfono');
-        document.body.appendChild(btn);
+    if (!needsIOSPermission) {
+        attachSensorListeners();
+    }
 
-        btn.addEventListener('click', async () => {
+    const plowBtn = document.createElement('button');
+    plowBtn.id = 'navidad-plow-btn';
+    plowBtn.type = 'button';
+    plowBtn.textContent = '🧹 Limpiar nieve';
+    plowBtn.setAttribute('aria-label', 'Mandar a la mascota a limpiar la nieve');
+    document.body.appendChild(plowBtn);
+
+    plowBtn.addEventListener('click', async () => {
+        if (needsIOSPermission && !iosSensorsRequested) {
+            iosSensorsRequested = true;
             try {
                 const orientPerm = await DeviceOrientationEvent.requestPermission();
                 if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
@@ -202,13 +208,10 @@
                 }
             } catch (_) {
                 // Silencioso si el usuario cancela
-            } finally {
-                btn.remove();
             }
-        });
-    } else {
-        attachSensorListeners();
-    }
+        }
+        startPlow();
+    });
 
     // Fallback suave en escritorio con el mouse
     window.addEventListener('mousemove', (e) => {
@@ -287,13 +290,15 @@
     const plowImg = new Image();
     plowImg.src = 'img/runfreenavidad.png';
 
+    const initAt = performance.now();
     const plow = {
         active: false,
         x: -140,
         phase: 0,
         size: 108,
         speed: 3.4,
-        lastSweepAt: 0
+        lastSweepAt: 0,
+        hasSweptOnce: false
     };
 
     const spray = [];
@@ -307,6 +312,10 @@
         plow.x = -plow.size;
         plow.phase = 0;
         plow.active = true;
+        plow.hasSweptOnce = true;
+
+        plowBtn.classList.add('is-sweeping');
+        plowBtn.textContent = '🧹 Limpiando...';
     }
 
     window.triggerSandiaPlow = startPlow;
@@ -316,15 +325,28 @@
         if (!plowImg.complete || plowImg.naturalWidth === 0) return;
 
         const now = performance.now();
-        if (now - plow.lastSweepAt < 14000) return;
 
-        let sum = 0;
-        for (let i = 0; i < numBins; i++) sum += pile[i];
-        const avg = sum / numBins;
-        const threshold = width < 768 ? 16 : 19;
-
-        if (avg >= threshold) {
+        // Primera pasada a los ~18s para que todo visitante la vea rápido
+        if (!plow.hasSweptOnce && now - initAt >= 18000) {
             startPlow();
+            return;
+        }
+
+        // Pasada automática cada ~55s (aprox. 1 minuto)
+        if (plow.hasSweptOnce && now - plow.lastSweepAt >= 55000) {
+            startPlow();
+            return;
+        }
+
+        // Respaldo si se acumula mucha nieve antes del minuto
+        if (now - plow.lastSweepAt >= 15000) {
+            let sum = 0;
+            for (let i = 0; i < numBins; i++) sum += pile[i];
+            const avg = sum / numBins;
+            const threshold = width < 768 ? 15 : 18;
+            if (avg >= threshold) {
+                startPlow();
+            }
         }
     }
 
@@ -369,6 +391,8 @@
         if (plow.x > width + plow.size * 0.4) {
             plow.active = false;
             plow.lastSweepAt = performance.now();
+            plowBtn.classList.remove('is-sweeping');
+            plowBtn.textContent = '🧹 Limpiar nieve';
         }
     }
 
