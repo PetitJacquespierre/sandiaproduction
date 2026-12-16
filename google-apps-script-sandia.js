@@ -99,8 +99,8 @@ function doPost(e) {
     if (evRaw.indexOf("carol") !== -1 || evRaw.indexOf("cumple") !== -1 || evRaw.indexOf("brilla") !== -1) {
       nombrePestana = "Cumple Carol 3K";
       eventoName = "Brilla en la Ruta - Cumpleaños Carol 3K";
-    } else if (evRaw.indexOf("xmas") !== -1 || evRaw.indexOf("easy") !== -1) {
-      nombrePestana = "XMAS Easy Run 5K";
+    } else if (evRaw.indexOf("xmas") !== -1 || evRaw.indexOf("xmax") !== -1 || evRaw.indexOf("easy") !== -1) {
+      nombrePestana = "XMAX";
       eventoName = "XMAS EASY RUN 5K";
     } else if (evRaw.indexOf("rotary") !== -1 || evRaw.indexOf("polio") !== -1) {
       nombrePestana = "Rotary 2da";
@@ -117,16 +117,16 @@ function doPost(e) {
     if (!sheet && nombrePestana === "Cumple Carol 3K") {
       sheet = ss.insertSheet("Cumple Carol 3K");
       sheet.appendRow(["#", "Nombre y Apellido", "Teléfono", "Team"]);
-    } else if (!sheet && nombrePestana === "XMAS Easy Run 5K") {
-      sheet = ss.insertSheet("XMAS Easy Run 5K");
-      sheet.appendRow(["Fecha Registro", "Dorsal", "Cédula", "Nombre y Apellido", "WhatsApp", "Email", "Team / Club", "Método de Pago", "Referencia", "Monto"]);
+    } else if (!sheet && nombrePestana === "XMAX") {
+      sheet = ss.insertSheet("XMAX");
+      sheet.appendRow(["Fecha Registro", "Dorsal", "Cédula", "Nombre y Apellido", "WhatsApp", "Email", "Team / Club", "Método de Pago", "Referencia", "Monto Pago"]);
     }
     sheet = sheet || ss.getSheets()[0];
 
-    // 🔒 CANDADO 2 (BACKEND APPS SCRIPT) PARA XMAS EASY RUN 5K
-    if (nombrePestana === "XMAS Easy Run 5K") {
-      var INSCRIPCIONES_XMAS_CERRADAS = false;
-      if (INSCRIPCIONES_XMAS_CERRADAS) {
+    // 🔒 CANDADO 2 (BACKEND APPS SCRIPT) PARA XMAS EASY RUN 5K (PESTAÑA XMAX)
+    if (nombrePestana === "XMAX") {
+      var INSCRIPCIONES_XMAX_CERRADAS = false;
+      if (INSCRIPCIONES_XMAX_CERRADAS) {
         return ContentService.createTextOutput(JSON.stringify({
           "status": "closed",
           "message": "Las inscripciones para XMAS EASY RUN 5K han cerrado oficialmente."
@@ -203,7 +203,29 @@ function doPost(e) {
     ];
     
     sheet.appendRow(registro);
-    
+
+    if (nombrePestana === "XMAX") {
+      try {
+        MailApp.sendEmail({
+          to: correoDestino,
+          subject: "🎄 NUEVA INSCRIPCIÓN #" + dorsalFormateado + ": XMAS EASY RUN 5K - " + (p.nombre || ""),
+          htmlBody: "<div style='font-family: Arial, sans-serif; max-width: 550px; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;'>" +
+                    "<h2 style='color: #e62035; margin-top: 0;'>🎄 ¡Nuevo Corredor Inscrito #" + dorsalFormateado + "!</h2>" +
+                    "<p><b>Evento:</b> XMAS EASY RUN 5K (Pestaña XMAX)</p>" +
+                    "<p><b>Dorsal:</b> #" + dorsalFormateado + "<br>" +
+                    "<b>Nombre y Apellido:</b> " + (p.nombre || "") + "<br>" +
+                    "<b>Cédula:</b> " + (p.cedula || "") + "<br>" +
+                    "<b>WhatsApp:</b> " + (p.telefono || "") + "<br>" +
+                    "<b>Email:</b> " + (p.email || "") + "<br>" +
+                    "<b>Team / Club:</b> " + (p.team || "") + "<br>" +
+                    "<b>Método de Pago:</b> " + (p.metodo_pago || "") + "<br>" +
+                    "<b>Referencia:</b> " + (p.referencia_ref || "") + "<br>" +
+                    "<b>Monto:</b> " + (p.monto_exacto || p.monto_pago || "") + "</p>" +
+                    "</div>"
+        });
+      } catch (errMailXmax) {}
+    }
+
     return ContentService.createTextOutput(JSON.stringify({
       "result": "success", 
       "dorsal": dorsalFormateado
