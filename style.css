@@ -183,6 +183,7 @@ body {
 
 .proximas-carreras { padding: 25px 15px 30px; }
 .carousel-container { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scroll-behavior: smooth; gap: 15px; padding-bottom: 15px; -ms-overflow-style: none; scrollbar-width: none; }
+.carousel-container.single-card { justify-content: center; }
 .carousel-container::-webkit-scrollbar { display: none; }
 .event-card { flex: 0 0 88%; max-width: 420px; height: 390px; border-radius: 16px; background-size: cover; background-position: center; position: relative; scroll-snap-align: center; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 25px rgba(0,0,0,0.4); transition: transform 0.3s ease, border-color 0.3s ease; }
 .event-card:hover { transform: translateY(-4px); border-color: rgba(230, 32, 53, 0.5); box-shadow: 0 12px 30px rgba(230, 32, 53, 0.25); }
@@ -670,13 +671,50 @@ body {
 }
 
 .index-hero-desc {
-    color: #f0f0f0;
-    font-size: 1.25rem;
+    color: rgba(244, 244, 246, 0.88);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: clamp(0.92rem, 1.4vw, 1.05rem);
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: none;
+    word-break: normal;
+    max-width: 580px;
+    margin: 14px auto 16px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    background: rgba(5, 10, 21, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.index-hero-desc strong {
+    color: #ffffff;
     font-weight: 700;
+}
+
+.index-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.index-hero-pills span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    margin: 0 auto;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 5px 12px;
+    border-radius: 999px;
 }
 
 .filtros-directorio { 
@@ -766,7 +804,8 @@ body {
     }
     .index-hero-desc {
         font-size: 0.9rem;
-        letter-spacing: 1px;
+        line-height: 1.6;
+        padding: 12px 15px;
     }
     .filtros-directorio {
         padding: 12px 14px;

@@ -198,15 +198,15 @@
 
         const EVENTOS_FALLBACK_LOCAL = [
             {
-                titulo: "SANTA RUN 5K - Copa Ford Pro 2026",
-                dia: "05",
+                titulo: "XMAS EASY RUN 5K",
+                dia: "24",
                 mes: "DIC",
-                ubicacion: "Plaza Bolívar, Punto Fijo / 6:30 PM",
-                categoria: "local",
-                etiqueta: "Punto Fijo",
-                imagen: "santarun5kford.jpg",
-                enlace: "https://docs.google.com/forms/d/e/1FAIpQLScTXhjZmsKoG1eQ1WwPo6PeScNjvVuSToTxigkZNBK7yCqobg/viewform",
-                textoBoton: "INSCRIBIRME",
+                ubicacion: "C.C. Las Virtudes, Punto Fijo / 6:00 AM",
+                categoria: "sandia",
+                etiqueta: "Sandía / Navidad",
+                imagen: "xmaseasyrun.jpg",
+                enlace: "xmaseasyrun.html",
+                textoBoton: "REGISTRARME",
                 estado: "ACTIVO",
                 activo: "SI"
             },
@@ -219,9 +219,9 @@
                 etiqueta: "Yaracuy",
                 imagen: "Chinita10K2026.png",
                 enlace: "https://papaya25.info/modp25.php?idc=16956",
-                textoBoton: "INSCRIBIRME",
-                estado: "ACTIVO",
-                activo: "SI"
+                textoBoton: "COMPLETADO",
+                estado: "COMPLETADO",
+                activo: "NO"
             },
             {
                 titulo: "5K Paraguaná Horror Story",
@@ -391,23 +391,11 @@
                     eventosData = EVENTOS_FALLBACK_LOCAL;
                 }
 
-                // Asegurar que las 2 carreras activas oficiales estén presentes
-                const tieneSantaRun = eventosData.some(e => (e.titulo || '').toUpperCase().includes('SANTA') || (e.titulo || '').toUpperCase().includes('FORD'));
-                if (!tieneSantaRun) {
-                    eventosData.push({
-                        titulo: "SANTA RUN 5K - Copa Ford Pro 2026",
-                        dia: "05",
-                        mes: "Dic",
-                        ubicacion: "Plaza Bolívar, Punto Fijo / 6:30 PM",
-                        categoria: "Local",
-                        etiqueta: "Punto Fijo",
-                        imagen: "santarun5kford.jpg",
-                        enlace: "https://docs.google.com/forms/d/e/1FAIpQLScTXhjZmsKoG1eQ1WwPo6PeScNjvVuSToTxigkZNBK7yCqobg/viewform",
-                        textoBoton: "INSCRIBIRME",
-                        activo: "SI",
-                        estado: "ACTIVO"
-                    });
-                }
+                // Eliminar por completo Santa Run / Ford Pro
+                eventosData = eventosData.filter(e => {
+                    const t = (e.titulo || '').toUpperCase();
+                    return !t.includes('SANTA') && !t.includes('FORD');
+                });
 
                 const tieneXmas = eventosData.some(e => {
                     const t = (e.titulo || '').toUpperCase();
@@ -458,22 +446,21 @@
                 eventosData.forEach(ev => {
                     const titUpper = (ev.titulo || '').toUpperCase();
                     const esXmas = titUpper.includes('XMAS') || titUpper.includes('EASY RUN');
-                    const esSanta = titUpper.includes('SANTA') || titUpper.includes('FORD');
                     const esChivacoa = titUpper.includes('CHIVACOA') || titUpper.includes('CHINITA');
 
-                    if (esXmas || esSanta || esChivacoa) {
+                    if (esXmas) {
+                        ev.estado = 'ACTIVO';
+                        ev.activo = 'SI';
+                        ev.textoBoton = 'REGISTRARME';
+                        eventosActivos.push(ev);
+                    } else {
+                        // TODAS las demás carreras (incluyendo Chivacoa) van a Eventos Realizados
                         if (esChivacoa) {
                             ev.titulo = "Chivacoa 10K 2026";
                             ev.etiqueta = "Yaracuy";
                             ev.ubicacion = "Chivacoa, Yaracuy";
-                        }
-                        ev.estado = 'ACTIVO';
-                        ev.activo = 'SI';
-                        ev.textoBoton = esXmas ? 'REGISTRARME' : 'INSCRIBIRME';
-                        eventosActivos.push(ev);
-                    } else {
-                        // TODAS las demás carreras van a Eventos Realizados (completadas)
-                        if (titUpper.includes('HORROR')) {
+                            ev.textoBoton = "COMPLETADO";
+                        } else if (titUpper.includes('HORROR')) {
                             ev.imagen = 'paraguanahorror_agotada.jpg';
                             ev.textoBoton = 'CULMINADA 🏁';
                         }

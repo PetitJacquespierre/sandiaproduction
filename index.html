@@ -400,7 +400,7 @@
 
             <div class="index-hero-content">
                 <h1 class="index-hero-title">Producción de Eventos Deportivos & <span>Carreras Running</span></h1>
-                <p class="index-hero-desc" style="text-align: justify; text-justify: inter-word; hyphens: auto; max-width: 600px; margin: 0 auto;">
+                <p class="index-hero-desc">
                     <strong>Sandía Production</strong> es la productora líder en Punto Fijo y Venezuela en organización de carreras runner, cronometraje profesional, eventos masivos y experiencias audiovisuales de alto impacto.
                 </p>
             </div>
@@ -893,34 +893,25 @@
                 });
             }
 
-            // Asegurar que Santa Run 5K Copa Ford Pro esté presente en el carrusel activo
-            const tieneSanta = todosLosEventos.some(e => (e.titulo || '').toUpperCase().includes('SANTA') || (e.titulo || '').toUpperCase().includes('FORD'));
-            if (!tieneSanta) {
-                todosLosEventos.push({
-                    titulo: "SANTA RUN 5K - Copa Ford Pro 2026",
-                    dia: "05",
-                    mes: "DIC",
-                    ubicacion: "Plaza Bolívar, Punto Fijo / 6:30 PM",
-                    imagen: "santarun5kford.jpg",
-                    enlace: "https://docs.google.com/forms/d/e/1FAIpQLScTXhjZmsKoG1eQ1WwPo6PeScNjvVuSToTxigkZNBK7yCqobg/viewform",
-                    textoBoton: "Inscribirme en Google Forms",
-                    estado: "ACTIVO",
-                    activo: "SI",
-                    categoria: "LOCAL",
-                    destacado_index: true
-                });
-            }
-
-            eventosActivosGlobal = [];
-            let pasadosArray = []; 
-
             todosLosEventos.forEach(evento => {
                 const titUpper = (evento.titulo || '').toUpperCase();
                 const catUpper = (evento.categoria || '').toUpperCase();
 
+                // Eliminar por completo cualquier referencia a Santa Run / Ford Pro
+                if (titUpper.includes('SANTA') || titUpper.includes('FORD')) {
+                    return;
+                }
+
                 if (titUpper.includes('HORROR')) {
                     evento.imagen = 'paraguanahorror_agotada.jpg';
                     evento.textoBoton = 'CULMINADA 🏁';
+                    evento.estado = 'COMPLETADO';
+                    evento.activo = 'NO';
+                    evento.destacado_index = false;
+                }
+
+                // Quitar Chivacoa del carrusel activo (solo queda XMAS Easy Run)
+                if (titUpper.includes('CHIVACOA') || titUpper.includes('CHINITA')) {
                     evento.estado = 'COMPLETADO';
                     evento.activo = 'NO';
                     evento.destacado_index = false;
@@ -1040,29 +1031,17 @@
             // Eventos locales destacados de respaldo (inmediatos sin esperas)
             const eventosLocalesFallback = [
                 {
-                    titulo: "SANTA RUN 5K - Copa Ford Pro 2026",
-                    dia: "05",
+                    titulo: "XMAS EASY RUN 5K",
+                    dia: "24",
                     mes: "DIC",
-                    ubicacion: "Plaza Bolívar, Punto Fijo / 6:30 PM",
-                    imagen: "santarun5kford.jpg",
-                    enlace: "https://docs.google.com/forms/d/e/1FAIpQLScTXhjZmsKoG1eQ1WwPo6PeScNjvVuSToTxigkZNBK7yCqobg/viewform",
-                    textoBoton: "Inscribirme en Google Forms",
+                    ubicacion: "C.C. Las Virtudes / 6:00 AM",
+                    imagen: "xmaseasyrun.jpg",
+                    enlace: "xmaseasyrun.html",
+                    textoBoton: "Registrarme Ahora",
                     estado: "ACTIVO",
                     activo: "SI",
-                    categoria: "LOCAL",
-                    destacado_index: true
-                },
-                {
-                    titulo: "Chivacoa 10K 2026",
-                    dia: "29",
-                    mes: "NOV",
-                    ubicacion: "Chivacoa, Yaracuy",
-                    imagen: "Chinita10K2026.png",
-                    enlace: "https://papaya25.info/modp25.php?idc=16956",
-                    textoBoton: "INSCRIBIRME",
-                    estado: "ACTIVO",
-                    activo: "SI",
-                    categoria: "NACIONAL",
+                    categoria: "SANDIA",
+                    orden: 0,
                     destacado_index: true
                 },
                 {
@@ -1170,6 +1149,7 @@
                 `;
             });
 
+            carouselContainer.classList.toggle('single-card', listaEventos.length === 1);
             carouselContainer.innerHTML = htmlCarrusel;
             crearDotsCarrusel(carouselContainer, listaEventos.length);
             if (listaEventos.length > 1) iniciarRotacionAutomatica(carouselContainer);
