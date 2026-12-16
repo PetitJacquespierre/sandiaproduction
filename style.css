@@ -998,3 +998,74 @@ select.form-control option { background-color: var(--color-fondo-menu); color: #
 .grow-magic-active {
     animation: growMagicGlow 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
 }
+
+/* ==========================================================================
+   12. MODO NAVIDAD (NIEVE INTERACTIVA + GORRO SANTA EN LOGO)
+   ========================================================================== */
+.navbar-sandia .logo-wrapper a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.navidad-santa-hat {
+    position: absolute;
+    left: 6%;
+    top: 13%;
+    width: 30px;
+    height: auto;
+    transform: rotate(-18deg);
+    pointer-events: none;
+    z-index: 5;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 992px) {
+    .navidad-santa-hat {
+        left: 6%;
+        top: 12%;
+        width: 30px;
+        transform: rotate(-18deg);
+    }
+
+    .navbar-sandia.scrolled .navidad-santa-hat {
+        left: 22%;
+        top: -2%;
+        width: 22px;
+        transform: rotate(-14deg);
+    }
+}
+
+#navidad-snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1450;
+}
+
+#navidad-gyro-btn {
+    position: fixed;
+    bottom: 18px;
+    left: 16px;
+    z-index: 1600;
+    background: rgba(9, 16, 31, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top-color: rgba(255, 255, 255, 0.24);
+    color: #f4f4f6;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+#navidad-gyro-btn:active {
+    transform: scale(0.96);
+}

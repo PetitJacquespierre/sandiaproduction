@@ -87,6 +87,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- MODO NAVIDAD (Nieve interactiva + gorro en logo) ---
+    const MODO_NAVIDAD = true;
+    if (MODO_NAVIDAD && !document.getElementById('navidad-script')) {
+        const navidadScript = document.createElement('script');
+        navidadScript.id = 'navidad-script';
+        navidadScript.src = 'navidad.js';
+        navidadScript.defer = true;
+        document.body.appendChild(navidadScript);
+    }
+
     // --- INYECTAR BOTÓN "VOLVER ARRIBA" Y TOAST ---
     const topBtn = document.createElement('button');
     topBtn.id = 'back-to-top';
