@@ -105,6 +105,16 @@ export async function getSandiaAliados() {
 }
 
 // 4. Gestión de Cupones de Cortesía y Descuentos (Sorteos y Promociones)
+// 4. Gestión de Cupones de Cortesía y Descuentos (Multi-evento Sandía Production)
+function inferirEventoSlug(data = {}) {
+    if (data.eventoSlug) return String(data.eventoSlug).toLowerCase();
+    const ev = String(data.evento || '').toLowerCase();
+    if (ev.includes('xmas') || ev.includes('xmax') || ev.includes('easy')) return 'xmaseasyrun';
+    if (ev.includes('coffee')) return 'coffeerun';
+    if (ev.includes('carol')) return 'cumplecarol';
+    return 'paraguanahorror';
+}
+
 function obtenerMaxUsosCupon(tipo, maxUsosField) {
     if (tipo === 'UN_SOLO_USO') return 1;
     if (tipo === 'DOS_USOS') return 2;
@@ -120,7 +130,7 @@ function obtenerMaxUsosCupon(tipo, maxUsosField) {
     return null; // REUTILIZABLE (ilimitado)
 }
 
-export async function consultarEstadoCupon(codigo) {
+export async function consultarEstadoCupon(codigo, eventoSlug = null) {
     try {
         const idSanitizado = String(codigo).trim().toUpperCase();
         const docRef = doc(db, "sandia_cupones_horror", idSanitizado);
@@ -131,6 +141,9 @@ export async function consultarEstadoCupon(codigo) {
         }
 
         const data = snap.data();
+        if (eventoSlug && inferirEventoSlug(data) !== eventoSlug) {
+            return { valido: false, razon: 'EVENTO_INCORRECTO', mensaje: 'Este cupón no corresponde a este evento.' };
+        }
         const maxUsos = obtenerMaxUsosCupon(data.tipo, data.maxUsos);
         const esReutilizable = maxUsos === null;
         const usosActuales = Number(data.usosCount !== undefined ? data.usosCount : (data.estado === 'USADO' ? 1 : 0));
@@ -160,7 +173,7 @@ export async function consultarEstadoCupon(codigo) {
     }
 }
 
-export async function marcarCuponUsado(codigo, atletaData = {}, cuponInfo = {}) {
+export async function marcarCuponUsado(codigo, atletaData = {}, cuponInfo = {}, eventoMeta = null) {
     try {
         const idSanitizado = String(codigo).trim().toUpperCase();
         const docRef = doc(db, "sandia_cupones_horror", idSanitizado);
@@ -170,6 +183,8 @@ export async function marcarCuponUsado(codigo, atletaData = {}, cuponInfo = {}) 
         const maxUsos = obtenerMaxUsosCupon(currentData.tipo, currentData.maxUsos);
         const usosPrevios = Number(currentData.usosCount !== undefined ? currentData.usosCount : (currentData.estado === 'USADO' ? 1 : 0));
         const nuevosUsos = usosPrevios + 1;
+        const eventoNombreFinal = (eventoMeta && eventoMeta.evento) || currentData.evento || '5K Paraguaná Horror Story';
+        const eventoSlugFinal = (eventoMeta && eventoMeta.eventoSlug) || currentData.eventoSlug || inferirEventoSlug(currentData);
 
         const infoAtleta = {
             nombre: atletaData.nombre || '',
@@ -200,7 +215,8 @@ export async function marcarCuponUsado(codigo, atletaData = {}, cuponInfo = {}) 
                 ultimoUsoEn: new Date().toISOString(),
                 ultimoAtleta: infoAtleta,
                 atleta: infoAtleta,
-                evento: '5K Paraguaná Horror Story'
+                evento: eventoNombreFinal,
+                eventoSlug: eventoSlugFinal
             }, { merge: true });
         }
         return true;

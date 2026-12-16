@@ -955,25 +955,61 @@
                         </div>
                     </div>
 
-                    <div class="xmas-form-row">
-                        <div class="xmas-form-group">
-                            <label for="xmas-metodo-pago">Método de Pago</label>
-                            <select id="xmas-metodo-pago" name="metodo_pago" class="xmas-input" required>
-                                <option value="Pago Móvil" selected>Pago Móvil</option>
-                                <option value="Efectivo Divisas">Efectivo Divisas ($)</option>
-                                <option value="USDT">USDT (Binance)</option>
-                            </select>
+                    <!-- CUPÓN DE DESCUENTO / CORTESÍA -->
+                    <div id="xmas-cupon-box" style="background: rgba(57, 255, 20, 0.05); border: 1px dashed rgba(57, 255, 20, 0.35); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px;">
+                        <label for="xmas-input-cupon" style="font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700; color: #fff; margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: 0.8px;">
+                            ¿Tienes un cupón de descuento o cortesía? (Opcional)
+                        </label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="xmas-input-cupon" name="cupon" class="xmas-input" placeholder="Ingresa tu código VIP" style="text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">
+                            <button type="button" id="btn-aplicar-cupon-xmas" onclick="aplicarCuponXmas()" style="background: var(--xmas-neon); color: #050a15; font-family: 'JetBrains Mono', monospace; font-weight: 800; border: none; border-radius: 10px; padding: 0 16px; cursor: pointer; text-transform: uppercase; font-size: 0.78rem; white-space: nowrap;">
+                                Aplicar
+                            </button>
+                        </div>
+                        <div id="xmas-cupon-msg" style="font-size: 0.8rem; margin-top: 8px; display: none; font-weight: 600;"></div>
+                    </div>
+
+                    <div id="xmas-seccion-pago">
+                        <div class="xmas-form-row">
+                            <div class="xmas-form-group">
+                                <label for="xmas-metodo-pago">Método de Pago</label>
+                                <select id="xmas-metodo-pago" name="metodo_pago" class="xmas-input" required>
+                                    <option value="Pago Móvil" selected>Pago Móvil</option>
+                                    <option value="Efectivo Divisas">Efectivo Divisas ($)</option>
+                                    <option value="USDT">USDT (Binance)</option>
+                                </select>
+                            </div>
+
+                            <div class="xmas-form-group">
+                                <label for="xmas-referencia">Número de Referencia</label>
+                                <input type="text" id="xmas-referencia" name="referencia_ref" class="xmas-input" placeholder="Últimos 6 dígitos o 'Efectivo'" required>
+                            </div>
                         </div>
 
                         <div class="xmas-form-group">
-                            <label for="xmas-referencia">Número de Referencia</label>
-                            <input type="text" id="xmas-referencia" name="referencia_ref" class="xmas-input" placeholder="Últimos 6 dígitos o 'Efectivo'" required>
+                            <label for="xmas-monto">Monto Exacto a Pagar (BCV Oficial — No editable)</label>
+                            <input type="text" id="xmas-monto" name="monto_pago" class="xmas-input" placeholder="0,00 Bs" readonly required style="font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--xmas-neon); background: rgba(57, 255, 20, 0.06); border-color: rgba(57, 255, 20, 0.35); cursor: not-allowed;">
                         </div>
                     </div>
 
-                    <div class="xmas-form-group">
-                        <label for="xmas-monto">Monto Exacto a Pagar (BCV Oficial — No editable)</label>
-                        <input type="text" id="xmas-monto" name="monto_pago" class="xmas-input" placeholder="0,00 Bs" readonly required style="font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--xmas-neon); background: rgba(57, 255, 20, 0.06); border-color: rgba(57, 255, 20, 0.35); cursor: not-allowed;">
+                    <!-- TÉRMINOS Y CONDICIONES -->
+                    <div class="xmas-form-group" style="margin-top: 18px; margin-bottom: 20px;">
+                        <label style="font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700; color: #fff; margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: 0.8px;">
+                            Términos, Condiciones y Descargo de Responsabilidad
+                        </label>
+                        <div style="background: rgba(5, 10, 21, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 14px; max-height: 140px; overflow-y: auto; font-size: 0.78rem; line-height: 1.55; color: #cbd5e1; margin-bottom: 12px; text-align: justify; hyphens: none;">
+                            <strong style="color: #fff;">1. Naturaleza del Evento y Aptitud Física:</strong><br>
+                            El participante declara que se inscribe de manera voluntaria en el evento deportivo recreativo <strong>"XMAS EASY RUN 5K"</strong>, pautado para el 24 de diciembre a las 6:00 AM desde el C.C. Las Virtudes, organizado por Sandía Production, RUNFREE y aliados.<br>
+                            El participante garantiza encontrarse en óptimas condiciones físicas y médicas para recorrer 5 kilómetros en circuito urbano, asumiendo los riesgos propios de la actividad deportiva al aire libre.<br><br>
+                            <strong style="color: #fff;">2. Menores de Edad y Convivencia:</strong><br>
+                            Todo menor de edad deberá asistir acompañado y bajo la supervisión directa de su representante legal durante toda la ruta. Al ser una rodada comunitaria bajo el lema <em>"Todos al mismo ritmo"</em>, los corredores se comprometen a mantener el respeto y las normas de seguridad vial.<br><br>
+                            <strong style="color: #fff;">3. Derechos de Imagen y Veracidad de Pago:</strong><br>
+                            El participante autoriza a Sandía Production y aliados el uso de fotografías y videos capturados durante el evento con fines promocionales, y declara que los datos de registro y comprobante de pago reportados son verídicos y definitivos.
+                        </div>
+                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.84rem; color: #ffffff; font-weight: 600; font-family: 'Inter', sans-serif; text-transform: none; letter-spacing: 0;">
+                            <input type="checkbox" id="check-terminos-xmas" required style="width: 18px; height: 18px; accent-color: var(--xmas-neon); cursor: pointer; flex-shrink: 0;">
+                            Acepto los Términos, Condiciones y Descargo de Responsabilidad
+                        </label>
                     </div>
 
                     <button type="submit" id="btn-submit-xmas" class="xmas-submit-btn">
@@ -1044,7 +1080,8 @@
     </div>
 
     <script src="main.js"></script>
-    <script>
+    <script type="module">
+        import { consultarEstadoCupon, marcarCuponUsado } from "./firebase-sandia.js";
         // 1. CUENTA REGRESIVA AL 24 DE DICIEMBRE 2026 - 6:00 AM
         const xmasEventDate = new Date("2026-12-24T06:00:00-04:00").getTime();
 
@@ -1074,23 +1111,110 @@
         setInterval(updateXmasCountdown, 1000);
         updateXmasCountdown();
 
-        // 2. TARIFA GENERAL ($5) Y LINK EXCLUSIVO RUNFREE ($4), TASA BCV EN VIVO Y CHIPS
+        // 2. TARIFA GENERAL ($5), CUPONES FIRESTORE Y LINK EXCLUSIVO RUNFREE ($4), TASA BCV EN VIVO Y CHIPS
         const URL_API_BCV = "/api/bcv";
         let tasaRespaldoXmas = 914.02;
 
         const xmasParams = new URLSearchParams(window.location.search);
-        const esLinkRunfree = ["vip", "descuento", "comunidad", "code"].some(k =>
-            (xmasParams.get(k) || "").toLowerCase().includes("runfree")
-        );
-        let tarifaActualXmas = esLinkRunfree ? "runfree" : "general";
+        const vipParam = (xmasParams.get("vip") || xmasParams.get("descuento") || xmasParams.get("comunidad") || xmasParams.get("code") || "").trim();
 
-        if (esLinkRunfree) {
+        let tarifaActualXmas = "general";
+        let cuponXmasActivo = null;
+        let cuponXmasInfo = null;
+        let precioCustomXmasUSD = null;
+
+        function aplicarTarifaEspecialUI(usd, textoBanner, badgeTexto, prefillTeam) {
+            precioCustomXmasUSD = Number(usd);
+            tarifaActualXmas = Number(usd) === 0 ? "cortesia" : "vip";
+
             const vipBanner = document.getElementById("xmas-runfree-vip-banner");
             const badgeTarifa = document.getElementById("xmas-badge-tarifa");
             const teamInput = document.getElementById("xmas-team");
-            if (vipBanner) vipBanner.style.display = "block";
-            if (badgeTarifa) badgeTarifa.innerText = "RUNFREE VIP • $4 USD";
-            if (teamInput && !teamInput.value.trim()) teamInput.value = "RUNFREE";
+            const seccionPago = document.getElementById("xmas-seccion-pago");
+            const rateBox = document.getElementById("xmas-rate-box");
+            const selMetodo = document.getElementById("xmas-metodo-pago");
+            const inpRef = document.getElementById("xmas-referencia");
+            const inpMonto = document.getElementById("xmas-monto");
+
+            if (vipBanner) {
+                vipBanner.innerText = textoBanner;
+                vipBanner.style.display = "block";
+            }
+            if (badgeTarifa) badgeTarifa.innerText = badgeTexto;
+            if (prefillTeam && teamInput && !teamInput.value.trim()) teamInput.value = prefillTeam;
+
+            if (Number(usd) === 0) {
+                if (seccionPago) seccionPago.style.display = "none";
+                if (rateBox) rateBox.style.display = "none";
+                if (selMetodo) selMetodo.removeAttribute("required");
+                if (inpRef) inpRef.removeAttribute("required");
+                if (inpMonto) inpMonto.removeAttribute("required");
+            } else {
+                if (seccionPago) seccionPago.style.display = "block";
+                if (rateBox) rateBox.style.display = "block";
+                if (selMetodo) selMetodo.setAttribute("required", "required");
+                if (inpRef) inpRef.setAttribute("required", "required");
+                if (inpMonto) inpMonto.setAttribute("required", "required");
+            }
+            actualizarMontosXmas();
+        }
+
+        async function aplicarCuponXmas(codigoDirecto = null) {
+            const inputCupon = document.getElementById("xmas-input-cupon");
+            const msgEl = document.getElementById("xmas-cupon-msg");
+            const codigo = (codigoDirecto !== null ? codigoDirecto : (inputCupon ? inputCupon.value : "")).trim().toUpperCase();
+
+            if (!codigo) {
+                if (msgEl) {
+                    msgEl.style.display = "block";
+                    msgEl.style.color = "#f59e0b";
+                    msgEl.innerText = "Ingresa un código de cupón válido.";
+                }
+                return;
+            }
+
+            if (inputCupon) inputCupon.value = codigo;
+            if (msgEl) {
+                msgEl.style.display = "block";
+                msgEl.style.color = "#94a3b8";
+                msgEl.innerText = "Verificando cupón...";
+            }
+
+            const res = await consultarEstadoCupon(codigo, "xmaseasyrun");
+            if (res.valido) {
+                cuponXmasActivo = codigo;
+                cuponXmasInfo = res;
+                const pUSD = res.precioUSD !== undefined ? Number(res.precioUSD) : 0;
+                const bannerTxt = pUSD === 0
+                    ? `CUPÓN ${codigo} ACTIVADO • CORTESÍA 100% ($0 USD)`
+                    : `CUPÓN ${codigo} ACTIVADO • TARIFA ESPECIAL $${pUSD} USD (BCV)`;
+                const badgeTxt = pUSD === 0 ? "CORTESÍA $0 USD" : `VIP • $${pUSD} USD`;
+                aplicarTarifaEspecialUI(pUSD, bannerTxt, badgeTxt, codigo.includes("RUNFREE") ? "RUNFREE" : "");
+                if (msgEl) {
+                    msgEl.style.color = "#39ff14";
+                    msgEl.innerText = pUSD === 0
+                        ? "Cupón aplicado: inscripción 100% gratuita."
+                        : `Cupón aplicado: tarifa actualizada a $${pUSD} USD.`;
+                }
+            } else if (codigo === "RUNFREE" && res.razon === "NO_EXISTE") {
+                aplicarTarifaEspecialUI(4, "TARIFA EXCLUSIVA COMUNIDAD RUNFREE ACTIVADA • $4 USD (BCV)", "RUNFREE VIP • $4 USD", "RUNFREE");
+                if (msgEl) {
+                    msgEl.style.color = "#39ff14";
+                    msgEl.innerText = "Tarifa exclusiva Comunidad RUNFREE ($4 USD) aplicada.";
+                }
+            } else {
+                if (msgEl) {
+                    msgEl.style.color = "#ef4444";
+                    msgEl.innerText = res.mensaje || "Cupón inválido o expirado.";
+                }
+            }
+        }
+
+        if (vipParam) {
+            if (vipParam.toLowerCase().includes("runfree")) {
+                aplicarTarifaEspecialUI(4, "TARIFA EXCLUSIVA COMUNIDAD RUNFREE ACTIVADA • $4 USD (BCV)", "RUNFREE VIP • $4 USD", "RUNFREE");
+            }
+            aplicarCuponXmas(vipParam);
         }
 
         function formatVEXmas(num) {
@@ -1113,6 +1237,7 @@
         }
 
         function getPrecioUSDXmas() {
+            if (precioCustomXmasUSD !== null) return precioCustomXmasUSD;
             return tarifaActualXmas === "runfree" ? 4 : 5;
         }
 
@@ -1130,7 +1255,9 @@
                 elVes.innerHTML = `${formatVEXmas(totalVes)}<span class="xmas-ves-currency">Bs</span>`;
             }
             if (elDet) {
-                const etiqueta = tarifaActualXmas === "runfree" ? "Comunidad RUNFREE" : "General";
+                const etiqueta = cuponXmasActivo
+                    ? `Cupón ${cuponXmasActivo}`
+                    : (usd === 4 ? "Comunidad RUNFREE" : "General");
                 elDet.innerHTML = `Equivalente a <strong>$${usd} USD</strong> (${etiqueta} • Tasa BCV: <span id="xmas-tasa-bcv">${formatVEXmas(tasa)}</span> Bs)`;
             }
             if (elMontoInput && elMetodo) {
@@ -1215,6 +1342,11 @@
             if (modal) modal.classList.remove("active");
         }
 
+        window.elegirTeamXmas = elegirTeamXmas;
+        window.cerrarModalXmas = cerrarModalXmas;
+        window.copyXmasPaymentData = copyXmasPaymentData;
+        window.aplicarCuponXmas = () => aplicarCuponXmas(null);
+
         // 3. ENVÍO OFICIAL A GOOGLE APPS SCRIPT DE SANDÍA PRODUCTION
         const INSCRIPCIONES_XMAS_CERRADAS = false;
         const URL_APPS_SCRIPT_SANDIA = "https://script.google.com/macros/s/AKfycbyl4z2AEREoDCINfDc-3zLukIEafbXHRO88Lr5tinkRZGUTQsALCrRQJvNMd6hUycPE3A/exec";
@@ -1238,16 +1370,28 @@
                     return;
                 }
 
+                const checkTerminos = document.getElementById("check-terminos-xmas");
+                if (checkTerminos && !checkTerminos.checked) {
+                    if (window.showToast) {
+                        window.showToast("Debes aceptar los Términos y Condiciones para inscribirte.", "rgba(230, 32, 53, 0.95)");
+                    }
+                    return;
+                }
+
                 const cedula = document.getElementById("xmas-cedula").value.trim();
                 const nombre = document.getElementById("xmas-nombre").value.trim();
                 const telefono = document.getElementById("xmas-telefono").value.trim();
                 const email = document.getElementById("xmas-email").value.trim();
                 const team = document.getElementById("xmas-team").value.trim() || "Independiente";
-                const metodoPago = document.getElementById("xmas-metodo-pago").value;
-                const referencia = document.getElementById("xmas-referencia").value.trim();
-                const monto = document.getElementById("xmas-monto").value.trim();
+                const usdFinal = getPrecioUSDXmas();
+                const esGratisCupon = cuponXmasActivo && usdFinal === 0;
+                const metodoPago = esGratisCupon ? `CUPÓN CORTESÍA (${cuponXmasActivo})` : document.getElementById("xmas-metodo-pago").value;
+                const referencia = esGratisCupon
+                    ? `[CUPÓN: ${cuponXmasActivo}]`
+                    : (cuponXmasActivo ? `[CUPÓN: ${cuponXmasActivo}] Ref: ${document.getElementById("xmas-referencia").value.trim()}` : document.getElementById("xmas-referencia").value.trim());
+                const monto = esGratisCupon ? "$0 USD" : document.getElementById("xmas-monto").value.trim();
 
-                if (!cedula || !nombre || !telefono || !email || !metodoPago || !referencia || !monto) {
+                if (!cedula || !nombre || !telefono || !email || (!esGratisCupon && (!metodoPago || !referencia || !monto))) {
                     if (window.showToast) {
                         window.showToast("Por favor completa todos los campos y datos de pago.", "rgba(230, 32, 53, 0.95)");
                     }
@@ -1258,7 +1402,7 @@
                 btnSubmitXmas.disabled = true;
                 btnSubmitXmas.innerText = "Registrando corredor...";
 
-                const tarifaLabel = tarifaActualXmas === "runfree" ? "RUNFREE $4" : "General $5";
+                const tarifaLabel = cuponXmasActivo ? `Cupón ${cuponXmasActivo} $${usdFinal}` : (usdFinal === 4 ? "RUNFREE $4" : "General $5");
                 const payload = {
                     evento: "XMAS Easy Run 5K",
                     pestana: "XMAX",
@@ -1267,7 +1411,7 @@
                     telefono: telefono,
                     email: email,
                     team: team,
-                    metodo_pago: `${metodoPago} (${tarifaLabel})`,
+                    metodo_pago: esGratisCupon ? metodoPago : `${metodoPago} (${tarifaLabel})`,
                     referencia_ref: referencia,
                     monto_pago: monto
                 };
@@ -1279,6 +1423,13 @@
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify(payload)
                     });
+
+                    if (cuponXmasActivo) {
+                        await marcarCuponUsado(cuponXmasActivo, { nombre, cedula, email, telefono }, cuponXmasInfo || {}, {
+                            evento: "XMAS EASY RUN 5K",
+                            eventoSlug: "xmaseasyrun"
+                        });
+                    }
 
                     document.getElementById("modal-xmas-name").innerText = nombre;
                     document.getElementById("modal-confirmado-xmas").classList.add("active");
