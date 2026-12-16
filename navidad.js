@@ -132,44 +132,77 @@
     let lastMouseX = null;
     let lastShakeAt = 0;
 
+    let hasOrientationGamma = false;
+    let lastGx = null;
+    let lastGy = null;
+    let lastGz = null;
+    const scatter = [];
+
     function handleOrientation(e) {
         if (typeof e.gamma !== 'number' || Number.isNaN(e.gamma)) return;
-        const clamped = Math.max(-45, Math.min(45, e.gamma));
-        rawTiltX = clamped / 45;
+        hasOrientationGamma = true;
+        const clamped = Math.max(-40, Math.min(40, e.gamma));
+        rawTiltX = clamped / 40;
     }
 
-    function kickSnowBurst(intensity) {
-        const count = Math.min(28, Math.floor(10 + intensity * 12));
-        let spawned = 0;
-        for (let i = 0; i < flakes.length && spawned < count; i++) {
-            if (!flakes[i].kicked && Math.random() < 0.45) {
-                const col = Math.floor(Math.random() * numBins);
-                const baseH = pile[col] || 4;
-                flakes[i].x = col * BIN_W;
-                flakes[i].y = height - baseH - 2;
-                flakes[i].vy = -(2.2 + Math.random() * 2.6 * intensity);
-                flakes[i].vx = tiltX * 2.4 + (Math.random() - 0.5) * 2.2;
-                flakes[i].kicked = true;
-                spawned++;
-            }
+    function explodeGroundSnow(intensity, dirX) {
+        const power = Math.max(0.5, Math.min(2.0, intensity || 1));
+        const count = Math.min(85, Math.floor(35 + power * 28));
+
+        for (let i = 0; i < count && scatter.length < 180; i++) {
+            const col = Math.floor(Math.random() * numBins);
+            const groundH = pile[col] || 2;
+            const spawnY = height - Math.max(2, groundH * Math.random());
+
+            scatter.push({
+                x: col * BIN_W + (Math.random() - 0.5) * 8,
+                y: spawnY,
+                vx: (dirX || 0) * 4 + (Math.random() - 0.5) * 11 * power,
+                vy: -(6 + Math.random() * 11 * power),
+                r: 1.6 + Math.random() * 2.8,
+                alpha: 0.85 + Math.random() * 0.15
+            });
+        }
+
+        const keepFactor = 1 - Math.min(0.75, 0.32 * power);
+        for (let i = 0; i < numBins; i++) {
+            pile[i] = Math.max(1, pile[i] * keepFactor);
         }
     }
 
-    function handleMotion(e) {
-        const acc = e.accelerationIncludingGravity || e.acceleration;
-        if (!acc) return;
-        const x = acc.x || 0;
-        const y = acc.y || 0;
-        const z = acc.z || 0;
-        const mag = Math.sqrt(x * x + y * y + z * z);
-        const now = performance.now();
+    window.triggerSnowShake = () => explodeGroundSnow(1.4, tiltX);
 
-        if (mag > 19 && now - lastShakeAt > 750) {
-            lastShakeAt = now;
-            for (let i = 0; i < numBins; i++) {
-                pile[i] = Math.max(2, pile[i] * 0.7);
+    function handleMotion(e) {
+        const lin = e.acceleration;
+        const grav = e.accelerationIncludingGravity;
+        const ax = (lin && typeof lin.x === 'number') ? lin.x : 0;
+        const ay = (lin && typeof lin.y === 'number') ? lin.y : 0;
+        const az = (lin && typeof lin.z === 'number') ? lin.z : 0;
+        const linMag = Math.hypot(ax, ay, az);
+
+        let gravDelta = 0;
+        let gx = 0;
+        if (grav && typeof grav.x === 'number') {
+            gx = grav.x || 0;
+            const gy = grav.y || 0;
+            const gz = grav.z || 0;
+            if (!hasOrientationGamma) {
+                rawTiltX = Math.max(-1, Math.min(1, -gx / 6.5));
             }
-            kickSnowBurst(1.3);
+            if (lastGx !== null) {
+                gravDelta = Math.abs(gx - lastGx) + Math.abs(gy - lastGy) + Math.abs(gz - lastGz);
+            }
+            lastGx = gx;
+            lastGy = gy;
+            lastGz = gz;
+        }
+
+        const now = performance.now();
+        if ((linMag > 4.2 || gravDelta > 5.2) && now - lastShakeAt > 280) {
+            lastShakeAt = now;
+            const intensity = Math.min(1.8, Math.max(0.85, Math.max(linMag / 7, gravDelta / 9)));
+            const dir = Math.sign(ax || -gx || tiltX);
+            explodeGroundSnow(intensity, dir);
         }
     }
 
@@ -178,14 +211,48 @@
         window.addEventListener('devicemotion', handleMotion, { passive: true });
     }
 
-    // Soporte iOS 13+ (requiere gesto del usuario para giroscopio) + botón manual de limpieza
+    // Soporte iOS 13+ (requiere gesto del usuario) + botón manual de limpieza
     const needsIOSPermission =
         typeof DeviceOrientationEvent !== 'undefined' &&
         typeof DeviceOrientationEvent.requestPermission === 'function';
     let iosSensorsRequested = false;
+    let sensorBtn = null;
+
+    async function requestIOSSensors() {
+        if (!needsIOSPermission || iosSensorsRequested) return;
+        iosSensorsRequested = true;
+        try {
+            const orientPerm = await DeviceOrientationEvent.requestPermission();
+            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                await DeviceMotionEvent.requestPermission().catch(() => {});
+            }
+            if (orientPerm === 'granted') {
+                attachSensorListeners();
+                explodeGroundSnow(1.2, 0);
+                if (window.showToast) {
+                    window.showToast('❄️ ¡Sensores activados! Mueve o agita tu celular', 'rgba(16, 185, 129, 0.95)');
+                }
+            }
+        } catch (_) {
+            // Silencioso si el usuario cancela
+        } finally {
+            if (sensorBtn) {
+                sensorBtn.remove();
+                sensorBtn = null;
+            }
+        }
+    }
 
     if (!needsIOSPermission) {
         attachSensorListeners();
+    } else {
+        sensorBtn = document.createElement('button');
+        sensorBtn.id = 'navidad-sensor-btn';
+        sensorBtn.type = 'button';
+        sensorBtn.textContent = '❄️ Activar movimiento';
+        sensorBtn.setAttribute('aria-label', 'Activar sensores del teléfono para esparcir la nieve');
+        document.body.appendChild(sensorBtn);
+        sensorBtn.addEventListener('click', requestIOSSensors);
     }
 
     const plowBtn = document.createElement('button');
@@ -197,27 +264,21 @@
 
     plowBtn.addEventListener('click', async () => {
         if (needsIOSPermission && !iosSensorsRequested) {
-            iosSensorsRequested = true;
-            try {
-                const orientPerm = await DeviceOrientationEvent.requestPermission();
-                if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-                    await DeviceMotionEvent.requestPermission().catch(() => {});
-                }
-                if (orientPerm === 'granted') {
-                    attachSensorListeners();
-                }
-            } catch (_) {
-                // Silencioso si el usuario cancela
-            }
+            await requestIOSSensors();
         }
         startPlow();
     });
 
-    // Fallback suave en escritorio con el mouse
+    // Fallback en escritorio con el mouse (viento + sacudida rápida)
     window.addEventListener('mousemove', (e) => {
         if (lastMouseX !== null) {
             const dx = e.clientX - lastMouseX;
-            mouseWindX = Math.max(-1.6, Math.min(1.6, dx * 0.04));
+            mouseWindX = Math.max(-2.2, Math.min(2.2, dx * 0.05));
+            const now = performance.now();
+            if (Math.abs(dx) > 48 && now - lastShakeAt > 420) {
+                lastShakeAt = now;
+                explodeGroundSnow(0.7, Math.sign(dx));
+            }
         }
         lastMouseX = e.clientX;
     }, { passive: true });
@@ -243,27 +304,27 @@
             }
         }
 
-        // Flujo direccional por gravedad al inclinar el teléfono
-        if (Math.abs(tiltX) > 0.08) {
-            const flowRate = Math.min(0.42, Math.abs(tiltX) * 0.36);
-            if (tiltX > 0) {
-                // Inclina a la derecha -> nieve desliza de izquierda a derecha
-                for (let i = numBins - 2; i >= 0; i--) {
-                    const movable = Math.max(0, pile[i] - 1.5);
-                    if (movable > 0 && pile[i + 1] < maxH) {
-                        const amount = Math.min(movable * flowRate, maxH - pile[i + 1]);
-                        pile[i] -= amount;
-                        pile[i + 1] += amount;
+        // Flujo direccional rápido al inclinar el teléfono (4 pasadas por frame)
+        if (Math.abs(tiltX) > 0.06) {
+            const flowRate = Math.min(0.62, Math.abs(tiltX) * 0.55);
+            for (let pass = 0; pass < 4; pass++) {
+                if (tiltX > 0) {
+                    for (let i = numBins - 2; i >= 0; i--) {
+                        const movable = Math.max(0, pile[i] - 1.2);
+                        if (movable > 0 && pile[i + 1] < maxH) {
+                            const amount = Math.min(movable * flowRate, maxH - pile[i + 1]);
+                            pile[i] -= amount;
+                            pile[i + 1] += amount;
+                        }
                     }
-                }
-            } else {
-                // Inclina a la izquierda -> nieve desliza de derecha a izquierda
-                for (let i = 1; i < numBins; i++) {
-                    const movable = Math.max(0, pile[i] - 1.5);
-                    if (movable > 0 && pile[i - 1] < maxH) {
-                        const amount = Math.min(movable * flowRate, maxH - pile[i - 1]);
-                        pile[i] -= amount;
-                        pile[i - 1] += amount;
+                } else {
+                    for (let i = 1; i < numBins; i++) {
+                        const movable = Math.max(0, pile[i] - 1.2);
+                        if (movable > 0 && pile[i - 1] < maxH) {
+                            const amount = Math.min(movable * flowRate, maxH - pile[i - 1]);
+                            pile[i] -= amount;
+                            pile[i - 1] += amount;
+                        }
                     }
                 }
             }
@@ -273,6 +334,38 @@
         for (let i = 0; i < numBins; i++) {
             if (pile[i] > maxH) pile[i] = maxH;
             if (pile[i] < 0) pile[i] = 0;
+        }
+    }
+
+    function updateAndDrawScatter() {
+        for (let i = scatter.length - 1; i >= 0; i--) {
+            const s = scatter[i];
+            s.vx = s.vx * 0.986 + tiltX * 0.18;
+            s.vy = s.vy * 0.992 + 0.16;
+            s.x += s.vx;
+            s.y += s.vy;
+
+            if (s.x < 0) {
+                s.x = 0;
+                s.vx *= -0.5;
+            } else if (s.x > width) {
+                s.x = width;
+                s.vx *= -0.5;
+            }
+
+            const col = Math.max(0, Math.min(numBins - 1, Math.floor(s.x / BIN_W)));
+            const groundY = height - pile[col];
+
+            if (s.vy > 0 && s.y >= groundY) {
+                depositSnow(s.x, s.r);
+                scatter.splice(i, 1);
+                continue;
+            }
+
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+            ctx.fill();
         }
     }
 
@@ -483,12 +576,12 @@
         tiltX += (rawTiltX - tiltX) * 0.14;
         mouseWindX *= 0.92;
 
-        // Si el usuario inclina rápido el teléfono, levanta algunos copos de la base
-        if (Math.abs(tiltX - prevTiltX) > 0.12) {
-            kickSnowBurst(0.65);
+        // Si el usuario inclina rápido el teléfono, esparce nieve del suelo
+        if (Math.abs(tiltX - prevTiltX) > 0.09) {
+            explodeGroundSnow(0.75, Math.sign(tiltX - prevTiltX));
         }
 
-        const wind = tiltX * 2.1 + mouseWindX;
+        const wind = tiltX * 5.2 + mouseWindX;
 
         for (let i = 0; i < flakes.length; i++) {
             const f = flakes[i];
@@ -534,6 +627,7 @@
         maybeTriggerPlow();
         updateSnowPile();
         drawSnowbank();
+        updateAndDrawScatter();
         updateAndDrawPlow();
         updateAndDrawSpray();
 

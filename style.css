@@ -1113,3 +1113,26 @@ select.form-control option { background-color: var(--color-fondo-menu); color: #
     opacity: 0.6;
     pointer-events: none;
 }
+
+#navidad-sensor-btn {
+    position: fixed;
+    bottom: 58px;
+    left: 16px;
+    z-index: 1600;
+    background: rgba(9, 16, 31, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(147, 197, 253, 0.45);
+    color: #e0f2fe;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease;
+}
+
+#navidad-sensor-btn:active {
+    transform: scale(0.96);
+}
