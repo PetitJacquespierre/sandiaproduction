@@ -509,6 +509,11 @@
             box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.14);
         }
 
+        select.xmas-input option {
+            background: #0b1222;
+            color: #ffffff;
+        }
+
         .xmas-team-chips {
             display: flex;
             flex-wrap: wrap;
@@ -959,11 +964,18 @@
 
                     <div class="xmas-form-group">
                         <label for="xmas-team">¿Perteneces a algún Team o Club?</label>
-                        <input type="text" id="xmas-team" name="team" class="xmas-input" placeholder="Ej. RUNFREE / GSG / Independiente">
-                        <div class="xmas-team-chips">
-                            <button type="button" class="xmas-chip-btn" onclick="elegirTeamXmas('RUNFREE')">RUNFREE</button>
-                            <button type="button" class="xmas-chip-btn" onclick="elegirTeamXmas('GSG Gold Star Gym')">GSG Gold Star Gym</button>
-                            <button type="button" class="xmas-chip-btn" onclick="elegirTeamXmas('Independiente')">Independiente</button>
+                        <select id="xmas-team" name="team" class="xmas-input" required>
+                            <option value="" disabled selected>Selecciona tu Team o Club...</option>
+                            <option value="GSG GoldStarsGym">GSG GoldStarsGym</option>
+                            <option value="FalcónFit">FalcónFit</option>
+                            <option value="Runners PF">Runners PF</option>
+                            <option value="Ferresport">Ferresport</option>
+                            <option value="TeamFS">TeamFS</option>
+                            <option value="Independiente">Independiente</option>
+                            <option value="OTRO">Otro (Especificar mi club)</option>
+                        </select>
+                        <div id="xmas-team-otro-wrap" style="display: none; margin-top: 10px;">
+                            <input type="text" id="xmas-team-otro" name="team_otro" class="xmas-input" placeholder="Escribe el nombre de tu Team o Club">
                         </div>
                     </div>
 
@@ -1184,7 +1196,11 @@
                 vipBanner.style.display = "block";
             }
             if (badgeTarifa) badgeTarifa.innerText = badgeTexto;
-            if (prefillTeam && teamInput && !teamInput.value.trim()) teamInput.value = prefillTeam;
+            if (prefillTeam === "RUNFREE") {
+                asegurarOpcionRunfreeYSeleccionar();
+            } else if (prefillTeam && teamInput && !teamInput.value) {
+                teamInput.value = prefillTeam;
+            }
 
             if (Number(usd) === 0) {
                 if (seccionPago) seccionPago.style.display = "none";
@@ -1320,8 +1336,8 @@
             if (btnRf) btnRf.classList.toggle("active", tarifaActualXmas === "runfree");
 
             const teamInput = document.getElementById("xmas-team");
-            if (tarifaActualXmas === "runfree" && teamInput && !teamInput.value.trim()) {
-                teamInput.value = "RUNFREE";
+            if (tarifaActualXmas === "runfree" && teamInput && !teamInput.value) {
+                asegurarOpcionRunfreeYSeleccionar();
             }
             actualizarMontosXmas();
         }
@@ -1370,14 +1386,43 @@
             selectMetodoXmas.addEventListener("change", actualizarMontosXmas);
         }
 
-        function elegirTeamXmas(nombreTeam) {
-            const input = document.getElementById("xmas-team");
-            if (!input) return;
-            input.value = nombreTeam;
-            document.querySelectorAll(".xmas-chip-btn").forEach(btn => {
-                btn.classList.toggle("active", btn.innerText.trim() === nombreTeam);
+        function asegurarOpcionRunfreeYSeleccionar() {
+            const selectTeam = document.getElementById("xmas-team");
+            const otroWrap = document.getElementById("xmas-team-otro-wrap");
+            const otroInput = document.getElementById("xmas-team-otro");
+            if (!selectTeam) return;
+
+            if (!selectTeam.querySelector('option[value="RUNFREE"]')) {
+                const opt = document.createElement("option");
+                opt.value = "RUNFREE";
+                opt.textContent = "RUNFREE Social Team";
+                selectTeam.insertBefore(opt, selectTeam.options[1] || null);
+            }
+            selectTeam.value = "RUNFREE";
+            if (otroWrap) otroWrap.style.display = "none";
+            if (otroInput) {
+                otroInput.removeAttribute("required");
+                otroInput.value = "";
+            }
+        }
+
+        const selectTeamXmas = document.getElementById("xmas-team");
+        if (selectTeamXmas) {
+            selectTeamXmas.addEventListener("change", function() {
+                const otroWrap = document.getElementById("xmas-team-otro-wrap");
+                const otroInput = document.getElementById("xmas-team-otro");
+                if (!otroWrap || !otroInput) return;
+
+                if (this.value === "OTRO") {
+                    otroWrap.style.display = "block";
+                    otroInput.setAttribute("required", "required");
+                    otroInput.focus();
+                } else {
+                    otroWrap.style.display = "none";
+                    otroInput.removeAttribute("required");
+                    otroInput.value = "";
+                }
             });
-            input.focus();
         }
 
         function cerrarModalXmas() {
@@ -1385,7 +1430,6 @@
             if (modal) modal.classList.remove("active");
         }
 
-        window.elegirTeamXmas = elegirTeamXmas;
         window.cerrarModalXmas = cerrarModalXmas;
         window.copyXmasPaymentData = copyXmasPaymentData;
         window.aplicarCuponXmas = () => aplicarCuponXmas(null);
@@ -1425,7 +1469,26 @@
                 const nombre = document.getElementById("xmas-nombre").value.trim();
                 const telefono = document.getElementById("xmas-telefono").value.trim();
                 const email = document.getElementById("xmas-email").value.trim();
-                const team = document.getElementById("xmas-team").value.trim() || "Independiente";
+                const teamSelectVal = (document.getElementById("xmas-team")?.value || "").trim();
+                if (!teamSelectVal) {
+                    if (window.showToast) {
+                        window.showToast("Por favor selecciona tu Team o Club.", "rgba(230, 32, 53, 0.95)");
+                    }
+                    document.getElementById("xmas-team")?.focus();
+                    return;
+                }
+                let team = teamSelectVal;
+                if (teamSelectVal === "OTRO") {
+                    const teamOtroVal = (document.getElementById("xmas-team-otro")?.value || "").trim();
+                    if (!teamOtroVal) {
+                        if (window.showToast) {
+                            window.showToast("Por favor escribe el nombre de tu Team o Club.", "rgba(230, 32, 53, 0.95)");
+                        }
+                        document.getElementById("xmas-team-otro")?.focus();
+                        return;
+                    }
+                    team = teamOtroVal;
+                }
                 const usdFinal = getPrecioUSDXmas();
                 const esGratisCupon = cuponXmasActivo && usdFinal === 0;
                 const metodoPago = esGratisCupon ? `CUPÓN CORTESÍA (${cuponXmasActivo})` : document.getElementById("xmas-metodo-pago").value;
@@ -1477,8 +1540,17 @@
                     document.getElementById("modal-xmas-name").innerText = nombre;
                     document.getElementById("modal-confirmado-xmas").classList.add("active");
                     formXmas.reset();
+                    const otroWrapReset = document.getElementById("xmas-team-otro-wrap");
+                    const otroInputReset = document.getElementById("xmas-team-otro");
+                    if (otroWrapReset) otroWrapReset.style.display = "none";
+                    if (otroInputReset) {
+                        otroInputReset.removeAttribute("required");
+                        otroInputReset.value = "";
+                    }
+                    if (cuponXmasActivo === "RUNFREE" || vipParam.toLowerCase().includes("runfree")) {
+                        asegurarOpcionRunfreeYSeleccionar();
+                    }
                     actualizarMontosXmas();
-                    document.querySelectorAll(".xmas-chip-btn").forEach(b => b.classList.remove("active"));
                 } catch (err) {
                     console.error("Error enviando registro XMAS:", err);
                     if (window.showToast) {
