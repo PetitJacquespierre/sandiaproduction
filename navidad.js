@@ -73,24 +73,41 @@
             }
         }
 
-        function explodeAt(x, y, countOverride) {
-            const count = countOverride || (w < 640 ? 22 : 30);
+        function explodeAt(x, y, countOverride, isBigBurst) {
+            const count = countOverride || (w < 640 ? 24 : 32);
             const primaryColor = COLORS[Math.floor(Math.random() * COLORS.length)];
             const secondaryColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+            const maxSpeed = isBigBurst ? 4.4 : 3.1;
+            const baseSpeed = isBigBurst ? 1.7 : 1.4;
+            const baseRadius = isBigBurst ? 1.45 : 1.1;
+
+            if (isBigBurst) {
+                sparks.push({
+                    x,
+                    y,
+                    vx: 0,
+                    vy: 0,
+                    r: w < 640 ? 14 : 18,
+                    color: primaryColor,
+                    alpha: 0.45,
+                    decay: 0.06,
+                    gravity: 0
+                });
+            }
 
             for (let i = 0; i < count; i++) {
                 const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-                const speed = 1.4 + Math.random() * 3.1;
+                const speed = baseSpeed + Math.random() * maxSpeed;
                 sparks.push({
                     x,
                     y,
                     vx: Math.cos(angle) * speed,
                     vy: Math.sin(angle) * speed,
-                    r: 1.1 + Math.random() * 1.5,
+                    r: baseRadius + Math.random() * (isBigBurst ? 1.9 : 1.5),
                     color: i % 3 === 0 ? secondaryColor : primaryColor,
-                    alpha: 0.82,
-                    decay: 0.013 + Math.random() * 0.012,
-                    gravity: 0.045
+                    alpha: isBigBurst ? 0.96 : 0.82,
+                    decay: isBigBurst ? (0.01 + Math.random() * 0.009) : (0.013 + Math.random() * 0.012),
+                    gravity: 0.042
                 });
             }
         }
@@ -117,18 +134,29 @@
 
         function triggerBurstSalvo(x, y) {
             if (x !== undefined && y !== undefined) {
-                explodeAt(x, y, w < 640 ? 24 : 32);
+                explodeAt(x, y, w < 640 ? 28 : 36, true);
                 return;
             }
-            const bursts = w < 640 ? 2 : 3;
+            // Salva festiva distribuida por toda la pantalla al agitar o activar sensor
+            const zones = [
+                [0.24, 0.20],
+                [0.76, 0.22],
+                [0.50, 0.34],
+                [0.22, 0.52],
+                [0.78, 0.50],
+                [0.52, 0.16]
+            ];
+            const bursts = w < 640 ? 5 : 6;
             for (let i = 0; i < bursts; i++) {
+                const [zx, zy] = zones[i % zones.length];
                 setTimeout(() => {
                     explodeAt(
-                        w * (0.18 + Math.random() * 0.64),
-                        h * (0.16 + Math.random() * 0.32),
-                        w < 640 ? 22 : 30
+                        w * (zx + (Math.random() - 0.5) * 0.1),
+                        h * (zy + (Math.random() - 0.5) * 0.08),
+                        w < 640 ? 36 : 44,
+                        true
                     );
-                }, i * 160);
+                }, i * 140);
             }
         }
 
@@ -233,12 +261,12 @@
 
                 if (acc && (acc.x !== null || acc.y !== null || acc.z !== null)) {
                     const mag = Math.hypot(acc.x || 0, acc.y || 0, acc.z || 0);
-                    if (mag > 5.5) shook = true;
+                    if (mag > 4.6) shook = true;
                 }
                 if (!shook && accG && accG.x !== null) {
                     if (lastGrav.x !== null) {
                         const delta = Math.abs(accG.x - lastGrav.x) + Math.abs((accG.y || 0) - lastGrav.y) + Math.abs((accG.z || 0) - lastGrav.z);
-                        if (delta > 6.5) shook = true;
+                        if (delta > 5.2) shook = true;
                     }
                     lastGrav = { x: accG.x || 0, y: accG.y || 0, z: accG.z || 0 };
                 }
