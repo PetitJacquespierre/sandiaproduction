@@ -1039,7 +1039,7 @@ select.form-control option { background-color: var(--color-fondo-menu); color: #
 }
 
 /* ==========================================================================
-   12. MODO NAVIDAD (NIEVE INTERACTIVA + GORRO SANTA EN LOGO)
+   12. MODO FIN DE AÑO 2027 (PIROTECNIA SUTIL + CHAPITA 2027 EN LOGO)
    ========================================================================== */
 .navbar-sandia .logo-wrapper a {
     position: relative;
@@ -1047,36 +1047,57 @@ select.form-control option { background-color: var(--color-fondo-menu); color: #
     align-items: center;
 }
 
-.navidad-santa-hat {
+.findeano-badge-2027 {
     position: absolute;
-    left: 6%;
-    top: 13%;
-    width: 30px;
-    height: auto;
-    transform: rotate(-18deg);
+    top: 2px;
+    right: -10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(11, 18, 34, 0.92);
+    border: 1px solid rgba(251, 191, 36, 0.6);
+    border-top-color: rgba(253, 230, 138, 0.85);
+    color: #fbbf24;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    line-height: 1.2;
     pointer-events: none;
-    z-index: 5;
-    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+    z-index: 6;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 10px rgba(251, 191, 36, 0.18);
     transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.findeano-badge-2027 .sparkle {
+    display: inline-block;
+    color: #fde68a;
+    animation: sparklePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes sparklePulse {
+    0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; }
+    50% { transform: scale(1.2) rotate(22deg); opacity: 1; }
+}
+
 @media (min-width: 992px) {
-    .navidad-santa-hat {
-        left: 6%;
-        top: 12%;
-        width: 30px;
-        transform: rotate(-18deg);
+    .findeano-badge-2027 {
+        top: 4px;
+        right: -12px;
+        font-size: 10.5px;
     }
 
-    .navbar-sandia.scrolled .navidad-santa-hat {
-        left: 22%;
-        top: -2%;
-        width: 22px;
-        transform: rotate(-14deg);
+    .navbar-sandia.scrolled .findeano-badge-2027 {
+        top: -4px;
+        right: -10px;
+        font-size: 9px;
+        padding: 1.5px 6px;
     }
 }
 
-#navidad-snow-canvas {
+#findeano-fireworks-canvas {
     position: fixed;
     inset: 0;
     width: 100%;
@@ -1085,45 +1106,16 @@ select.form-control option { background-color: var(--color-fondo-menu); color: #
     z-index: 1450;
 }
 
-#navidad-plow-btn {
+#findeano-sensor-btn {
     position: fixed;
     bottom: 18px;
-    left: 16px;
-    z-index: 1600;
-    background: rgba(9, 16, 31, 0.82);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-top-color: rgba(255, 255, 255, 0.24);
-    color: #f4f4f6;
-    border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
-}
-
-#navidad-plow-btn:active {
-    transform: scale(0.96);
-}
-
-#navidad-plow-btn.is-sweeping {
-    opacity: 0.6;
-    pointer-events: none;
-}
-
-#navidad-sensor-btn {
-    position: fixed;
-    bottom: 58px;
     left: 16px;
     z-index: 1600;
     background: rgba(9, 16, 31, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(147, 197, 253, 0.45);
-    color: #e0f2fe;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fde68a;
     border-radius: 999px;
     padding: 8px 14px;
     font-size: 12px;
@@ -1133,6 +1125,6 @@ select.form-control option { background-color: var(--color-fondo-menu); color: #
     transition: transform 0.2s ease;
 }
 
-#navidad-sensor-btn:active {
+#findeano-sensor-btn:active {
     transform: scale(0.96);
 }
