@@ -487,20 +487,23 @@
 
                 eventosData.forEach(ev => {
                     const titUpper = (ev.titulo || '').toUpperCase();
+                    const esUltima = titUpper.includes('ULTIMA') || titUpper.includes('ÚLTIMA') || titUpper.includes('7K');
                     const esXmas = titUpper.includes('XMAS') || titUpper.includes('EASY RUN');
                     const esChivacoa = titUpper.includes('CHIVACOA') || titUpper.includes('CHINITA');
 
-                    if (esXmas) {
+                    if (esUltima) {
                         ev.estado = 'ACTIVO';
                         ev.activo = 'SI';
                         ev.textoBoton = 'REGISTRARME';
                         eventosActivos.push(ev);
                     } else {
-                        // TODAS las demás carreras (incluyendo Chivacoa) van a Eventos Realizados
+                        // TODAS las demás carreras (incluyendo XMAS Easy Run y Chivacoa) van a Eventos Realizados
                         if (esChivacoa) {
                             ev.titulo = "Chivacoa 10K 2026";
                             ev.etiqueta = "Yaracuy";
                             ev.ubicacion = "Chivacoa, Yaracuy";
+                            ev.textoBoton = "COMPLETADO";
+                        } else if (esXmas) {
                             ev.textoBoton = "COMPLETADO";
                         } else if (titUpper.includes('HORROR')) {
                             ev.imagen = 'paraguanahorror_agotada.jpg';
@@ -532,7 +535,7 @@
             let cat = categoriaOriginal || 'local';
             if (cat === 'regional') cat = 'local';
 
-            let isSandia = categoriaOriginal === 'sandia' || tituloUpper.includes('HORROR') || tituloUpper.includes('MADRE') || tituloUpper.includes('COFFEE');
+            let isSandia = categoriaOriginal === 'sandia' || tituloUpper.includes('HORROR') || tituloUpper.includes('MADRE') || tituloUpper.includes('COFFEE') || tituloUpper.includes('ULTIMA') || tituloUpper.includes('ÚLTIMA') || tituloUpper.includes('XMAS');
             let dataCatAttr = cat;
             if (isSandia) dataCatAttr += ' sandia';
 
