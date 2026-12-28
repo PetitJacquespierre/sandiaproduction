@@ -1,6 +1,6 @@
 // =============================================================================
 // SANDÍA PRODUCTION - GOOGLE APPS SCRIPT OFICIAL (SISTEMA UNIFICADO DE EVENTOS)
-// Pestañas activas: "Última 7K", "XMAX", "Cumple Carol 3K", "5K Paraguaná Horror Story", "Rotary 2da", "Coffee Run Terraza 2026"
+// Pestañas activas: "Ultima 7K", "XMAX", "Cumple Carol 3K", "5K Paraguaná Horror Story", "Rotary 2da", "Coffee Run Terraza 2026"
 // =============================================================================
 
 function autorizarPermisos() {
@@ -100,7 +100,7 @@ function doPost(e) {
       nombrePestana = "Cumple Carol 3K";
       eventoName = "Brilla en la Ruta - Cumpleaños Carol 3K";
     } else if (evRaw.indexOf("ultima") !== -1 || evRaw.indexOf("7k") !== -1 || evRaw.indexOf("2027") !== -1 || evRaw.indexOf("rodeo") !== -1) {
-      nombrePestana = "Última 7K";
+      nombrePestana = "Ultima 7K";
       eventoName = "Última del Año 7K — Rumbo al 2027";
     } else if (evRaw.indexOf("xmas") !== -1 || evRaw.indexOf("xmax") !== -1 || evRaw.indexOf("easy") !== -1) {
       nombrePestana = "XMAX";
@@ -117,20 +117,23 @@ function doPost(e) {
     }
     
     var sheet = ss.getSheetByName(nombrePestana);
+    if (!sheet && nombrePestana === "Ultima 7K") {
+      sheet = ss.getSheetByName("Última 7K") || ss.getSheetByName("Ultima 7");
+    }
     if (!sheet && nombrePestana === "Cumple Carol 3K") {
       sheet = ss.insertSheet("Cumple Carol 3K");
       sheet.appendRow(["#", "Nombre y Apellido", "Teléfono", "Team"]);
     } else if (!sheet && nombrePestana === "XMAX") {
       sheet = ss.insertSheet("XMAX");
       sheet.appendRow(["Fecha Registro", "Dorsal", "Cédula", "Nombre y Apellido", "WhatsApp", "Email", "Team / Club", "Método de Pago", "Referencia", "Monto Pago"]);
-    } else if (!sheet && nombrePestana === "Última 7K") {
-      sheet = ss.insertSheet("Última 7K");
+    } else if (!sheet && nombrePestana === "Ultima 7K") {
+      sheet = ss.insertSheet("Ultima 7K");
       sheet.appendRow(["Fecha Registro", "Dorsal", "Cédula", "Nombre y Apellido", "WhatsApp", "Email", "Team / Club", "Método de Pago", "Referencia", "Monto Pago"]);
     }
     sheet = sheet || ss.getSheets()[0];
 
-    // 🔒 CANDADO 2 (BACKEND APPS SCRIPT) PARA ÚLTIMA DEL AÑO 7K (PESTAÑA Última 7K)
-    if (nombrePestana === "Última 7K") {
+    // 🔒 CANDADO 2 (BACKEND APPS SCRIPT) PARA ÚLTIMA DEL AÑO 7K (PESTAÑA Ultima 7K)
+    if (nombrePestana === "Ultima 7K") {
       var INSCRIPCIONES_ULTIMA_CERRADAS = false;
       if (INSCRIPCIONES_ULTIMA_CERRADAS) {
         return ContentService.createTextOutput(JSON.stringify({
@@ -221,14 +224,14 @@ function doPost(e) {
     
     sheet.appendRow(registro);
 
-    if (nombrePestana === "Última 7K") {
+    if (nombrePestana === "Ultima 7K") {
       try {
         MailApp.sendEmail({
           to: correoDestino,
           subject: "🎆 NUEVA INSCRIPCIÓN #" + dorsalFormateado + ": Última del Año 7K - " + (p.nombre || ""),
           htmlBody: "<div style='font-family: Arial, sans-serif; max-width: 550px; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;'>" +
                     "<h2 style='color: #f59e0b; margin-top: 0;'>🎆 ¡Nuevo Corredor Inscrito #" + dorsalFormateado + "!</h2>" +
-                    "<p><b>Evento:</b> Última del Año 7K — Rumbo al 2027 (Pestaña Última 7K)</p>" +
+                    "<p><b>Evento:</b> Última del Año 7K — Rumbo al 2027 (Pestaña Ultima 7K)</p>" +
                     "<p><b>Dorsal:</b> #" + dorsalFormateado + "<br>" +
                     "<b>Nombre y Apellido:</b> " + (p.nombre || "") + "<br>" +
                     "<b>Cédula:</b> " + (p.cedula || "") + "<br>" +
