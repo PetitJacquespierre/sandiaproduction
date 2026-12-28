@@ -198,6 +198,19 @@
 
         const EVENTOS_FALLBACK_LOCAL = [
             {
+                titulo: "Última del Año 7K",
+                dia: "31",
+                mes: "DIC",
+                ubicacion: "El Rodeo • Frente al Club de Golf / 6:00 AM",
+                categoria: "sandia",
+                etiqueta: "Sandía / Fin de Año",
+                imagen: "ultimadelano.jpg",
+                enlace: "ultimadelano.html",
+                textoBoton: "REGISTRARME",
+                estado: "ACTIVO",
+                activo: "SI"
+            },
+            {
                 titulo: "XMAS EASY RUN 5K",
                 dia: "24",
                 mes: "DIC",
@@ -206,9 +219,9 @@
                 etiqueta: "Sandía / Navidad",
                 imagen: "xmaseasyrun.jpg",
                 enlace: "xmaseasyrun.html",
-                textoBoton: "REGISTRARME",
-                estado: "ACTIVO",
-                activo: "SI"
+                textoBoton: "FINALIZADA",
+                estado: "COMPLETADO",
+                activo: "NO"
             },
             {
                 titulo: "Chivacoa 10K 2026",
@@ -397,6 +410,35 @@
                     return !t.includes('SANTA') && !t.includes('FORD');
                 });
 
+                const tieneUltima = eventosData.some(e => {
+                    const t = (e.titulo || '').toUpperCase();
+                    return t.includes('ULTIMA') || t.includes('ÚLTIMA') || t.includes('7K');
+                });
+                if (!tieneUltima) {
+                    eventosData.unshift({
+                        titulo: "Última del Año 7K",
+                        dia: "31",
+                        mes: "DIC",
+                        ubicacion: "El Rodeo • Frente al Club de Golf / 6:00 AM",
+                        categoria: "sandia",
+                        etiqueta: "Sandía / Fin de Año",
+                        imagen: "ultimadelano.jpg",
+                        enlace: "ultimadelano.html",
+                        textoBoton: "REGISTRARME",
+                        activo: "SI",
+                        estado: "ACTIVO"
+                    });
+                }
+
+                eventosData.forEach(ev => {
+                    const t = (ev.titulo || '').toUpperCase();
+                    if (t.includes('XMAS') || t.includes('EASY RUN')) {
+                        ev.textoBoton = "FINALIZADA";
+                        ev.activo = "NO";
+                        ev.estado = "COMPLETADO";
+                    }
+                });
+
                 const tieneXmas = eventosData.some(e => {
                     const t = (e.titulo || '').toUpperCase();
                     return t.includes('XMAS') || t.includes('EASY RUN');
@@ -411,9 +453,9 @@
                         etiqueta: "Sandía / Navidad",
                         imagen: "xmaseasyrun.jpg",
                         enlace: "xmaseasyrun.html",
-                        textoBoton: "REGISTRARME",
-                        activo: "SI",
-                        estado: "ACTIVO"
+                        textoBoton: "FINALIZADA",
+                        activo: "NO",
+                        estado: "COMPLETADO"
                     });
                 }
 

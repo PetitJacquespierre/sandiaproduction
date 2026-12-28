@@ -806,8 +806,8 @@
     <!-- HERO SECTION -->
     <header class="xmas-hero">
         <div class="xmas-status-pill">
-            <span class="xmas-pulse-dot"></span>
-            EDICIÓN NAVIDAD • 24 DE DICIEMBRE • 6:00 AM
+            <span class="xmas-pulse-dot" style="background: var(--xmas-red); box-shadow: 0 0 10px var(--xmas-red);"></span>
+            EVENTO FINALIZADO • 24 DE DICIEMBRE
         </div>
 
         <h1 class="xmas-hero-title">
@@ -835,8 +835,8 @@
         </div>
 
         <div class="xmas-hero-actions">
-            <a href="#registro" class="btn-xmas-primary">Registrarme Ahora</a>
-            <a href="#detalles" class="btn-xmas-secondary">Ver Ruta y Detalles</a>
+            <a href="ultimadelano.html" class="btn-xmas-primary">Ir a Última del Año 7K (31 Dic)</a>
+            <a href="#detalles" class="btn-xmas-secondary">Ver Detalles del Evento</a>
         </div>
     </header>
 
@@ -899,151 +899,29 @@
             </div>
         </aside>
 
-        <!-- COLUMNA DERECHA: FORMULARIO OFICIAL -->
+        <!-- COLUMNA DERECHA: EVENTO FINALIZADO / INSCRIPCIONES CERRADAS (TRIPLE CANDADO) -->
         <section id="registro">
             <div class="xmas-card">
                 <div class="xmas-form-header">
-                    <h2 class="xmas-form-title">Formulario de Registro</h2>
-                    <span class="xmas-free-badge" id="xmas-badge-tarifa">Inscripción $4 USD</span>
+                    <h2 class="xmas-form-title">Inscripciones Cerradas</h2>
+                    <span class="xmas-free-badge" id="xmas-badge-tarifa" style="color: var(--xmas-red); border-color: rgba(230, 32, 53, 0.45); background: rgba(230, 32, 53, 0.12);">Evento Finalizado</span>
                 </div>
 
-                <p class="xmas-form-desc">
-                    Completa tu inscripción oficial en la XMAS EASY RUN 5K a tasa oficial BCV. Realiza tu Pago Móvil y reporta la referencia abajo.
-                </p>
-
-                <!-- BANNER EXCLUSIVO COMUNIDAD RUNFREE (SOLO VISIBLE CON LINK VIP) -->
-                <div id="xmas-runfree-vip-banner" style="display: none; background: rgba(57, 255, 20, 0.1); border: 1px solid var(--xmas-neon); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 800; color: var(--xmas-neon); letter-spacing: 0.6px;">
-                    TARIFA EXCLUSIVA COMUNIDAD RUNFREE ACTIVADA • $3 USD (BCV)
-                </div>
-
-                <!-- CALCULADORA BCV EN VIVO Y DATOS DE PAGO MÓVIL -->
-                <div class="xmas-bcv-box" id="xmas-rate-box">
-                    <div class="xmas-bcv-top">
-                        <span class="xmas-bcv-label">Datos de Pago Móvil (BCV)</span>
-                        <button type="button" class="xmas-copy-btn" onclick="copyXmasPaymentData()">Copiar Datos de Pago</button>
+                <div style="background: rgba(230, 32, 53, 0.08); border: 1px solid rgba(230, 32, 53, 0.35); border-radius: 16px; padding: 26px 22px; text-align: center; margin-bottom: 20px;">
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--xmas-red); margin-bottom: 10px;">
+                        [01 // EVENTO CULMINADO — 24 DIC 2026]
                     </div>
-                    <div class="xmas-ves-amount" id="xmas-monto-ves">0,00<span class="xmas-ves-currency">Bs</span></div>
-                    <div class="xmas-ves-sub" id="xmas-detalle-usd">
-                        Equivalente a <strong>$4 USD</strong> (Tasa BCV Oficial: <span id="xmas-tasa-bcv">0,00</span> Bs)
-                    </div>
-                    <div class="xmas-bank-details" id="xmas-pago-datos">
-                        <div><strong>Banco:</strong> <span id="xmas-pago-banco">PROVINCIAL (0108)</span></div>
-                        <div><strong>Cédula / RIF:</strong> <span id="xmas-pago-cedula">18.698.675</span></div>
-                        <div><strong>Teléfono:</strong> <span id="xmas-pago-tlf">0412-6574354</span></div>
-                    </div>
-                </div>
-
-                <form id="form-xmas">
-                    <!-- CAMPO TRAMPA HONEYPOT ANTI-SPAM -->
-                    <div class="form-honeypot" aria-hidden="true" style="display:none !important;">
-                        <label for="gotcha-xmas">No llenar este campo</label>
-                        <input type="text" name="_gotcha" id="gotcha-xmas" tabindex="-1" autocomplete="off">
-                    </div>
-
-                    <div class="xmas-form-group">
-                        <label for="xmas-cedula">Cédula de Identidad o Pasaporte</label>
-                        <input type="text" id="xmas-cedula" name="cedula" class="xmas-input" placeholder="Ej. 18698675" required>
-                    </div>
-
-                    <div class="xmas-form-group">
-                        <label for="xmas-nombre">Nombre y Apellido Completos</label>
-                        <input type="text" id="xmas-nombre" name="nombre" class="xmas-input" placeholder="Ej. Juan Pérez" required>
-                    </div>
-
-                    <div class="xmas-form-row">
-                        <div class="xmas-form-group">
-                            <label for="xmas-telefono">Número de WhatsApp</label>
-                            <input type="tel" id="xmas-telefono" name="telefono" class="xmas-input" placeholder="Ej. 04141234567" required>
-                        </div>
-
-                        <div class="xmas-form-group">
-                            <label for="xmas-email">Correo Electrónico</label>
-                            <input type="email" id="xmas-email" name="email" class="xmas-input" placeholder="juan@email.com" required>
-                        </div>
-                    </div>
-
-                    <div class="xmas-form-group">
-                        <label for="xmas-team">¿Perteneces a algún Team o Club?</label>
-                        <select id="xmas-team" name="team" class="xmas-input" required>
-                            <option value="" disabled selected>Selecciona tu Team o Club...</option>
-                            <option value="GSG GoldStarsGym">GSG GoldStarsGym</option>
-                            <option value="FalcónFit">FalcónFit</option>
-                            <option value="Runners PF">Runners PF</option>
-                            <option value="Ferresport">Ferresport</option>
-                            <option value="TeamFS">TeamFS</option>
-                            <option value="Independiente">Independiente</option>
-                            <option value="OTRO">Otro (Especificar mi club)</option>
-                        </select>
-                        <div id="xmas-team-otro-wrap" style="display: none; margin-top: 10px;">
-                            <input type="text" id="xmas-team-otro" name="team_otro" class="xmas-input" placeholder="Escribe el nombre de tu Team o Club">
-                        </div>
-                    </div>
-
-                    <!-- CUPÓN DE DESCUENTO / CORTESÍA (SOLO VISIBLE CON LINK VIP VÁLIDO, NO EDITABLE) -->
-                    <div id="xmas-cupon-box" style="display: none; background: rgba(57, 255, 20, 0.05); border: 1px dashed rgba(57, 255, 20, 0.35); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px;">
-                        <label for="xmas-input-cupon" style="font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700; color: #fff; margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: 0.8px;">
-                            Cupón de Descuento Aplicado (No editable)
-                        </label>
-                        <div style="display: flex; gap: 8px; align-items: center;">
-                            <input type="text" id="xmas-input-cupon" name="cupon" class="xmas-input" readonly style="text-transform: uppercase; font-family: 'JetBrains Mono', monospace; font-weight: 800; letter-spacing: 1px; color: var(--xmas-neon); background: rgba(57, 255, 20, 0.06); border-color: rgba(57, 255, 20, 0.35); cursor: not-allowed;">
-                            <span id="xmas-cupon-badge-lock" style="background: var(--xmas-neon); color: #050a15; font-family: 'JetBrains Mono', monospace; font-weight: 800; border-radius: 10px; padding: 13px 14px; text-transform: uppercase; font-size: 0.76rem; white-space: nowrap; user-select: none;">
-                                APLICADO
-                            </span>
-                        </div>
-                        <div id="xmas-cupon-msg" style="font-size: 0.8rem; margin-top: 8px; display: none; font-weight: 600;"></div>
-                    </div>
-
-                    <div id="xmas-seccion-pago">
-                        <div class="xmas-form-row">
-                            <div class="xmas-form-group">
-                                <label for="xmas-metodo-pago">Método de Pago</label>
-                                <select id="xmas-metodo-pago" name="metodo_pago" class="xmas-input" required>
-                                    <option value="Pago Móvil" selected>Pago Móvil</option>
-                                    <option value="Efectivo Divisas">Efectivo Divisas ($)</option>
-                                    <option value="USDT">USDT (Binance)</option>
-                                </select>
-                            </div>
-
-                            <div class="xmas-form-group">
-                                <label for="xmas-referencia">Número de Referencia</label>
-                                <input type="text" id="xmas-referencia" name="referencia_ref" class="xmas-input" placeholder="Últimos 6 dígitos o 'Efectivo'" required>
-                            </div>
-                        </div>
-
-                        <div class="xmas-form-group">
-                            <label for="xmas-monto">Monto Exacto a Pagar (BCV Oficial — No editable)</label>
-                            <input type="text" id="xmas-monto" name="monto_pago" class="xmas-input" placeholder="0,00 Bs" readonly required style="font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--xmas-neon); background: rgba(57, 255, 20, 0.06); border-color: rgba(57, 255, 20, 0.35); cursor: not-allowed;">
-                        </div>
-                    </div>
-
-                    <!-- TÉRMINOS Y CONDICIONES -->
-                    <div class="xmas-form-group" style="margin-top: 18px; margin-bottom: 20px;">
-                        <label style="font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700; color: #fff; margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: 0.8px;">
-                            Términos, Condiciones y Descargo de Responsabilidad
-                        </label>
-                        <div style="background: rgba(5, 10, 21, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 14px; max-height: 140px; overflow-y: auto; font-size: 0.78rem; line-height: 1.55; color: #cbd5e1; margin-bottom: 12px; text-align: justify; hyphens: none;">
-                            <strong style="color: #fff;">1. Naturaleza del Evento y Aptitud Física:</strong><br>
-                            El participante declara que se inscribe de manera voluntaria en el evento deportivo recreativo <strong>"XMAS EASY RUN 5K"</strong>, pautado para el 24 de diciembre a las 6:00 AM desde el C.C. Las Virtudes, organizado por Sandía Production, RUNFREE y aliados.<br>
-                            El participante garantiza encontrarse en óptimas condiciones físicas y médicas para recorrer 5 kilómetros en circuito urbano, asumiendo los riesgos propios de la actividad deportiva al aire libre.<br><br>
-                            <strong style="color: #fff;">2. Menores de Edad y Convivencia:</strong><br>
-                            Todo menor de edad deberá asistir acompañado y bajo la supervisión directa de su representante legal durante toda la ruta. Al ser una rodada comunitaria bajo el lema <em>"Todos al mismo ritmo"</em>, los corredores se comprometen a mantener el respeto y las normas de seguridad vial.<br><br>
-                            <strong style="color: #fff;">3. Derechos de Imagen y Veracidad de Pago:</strong><br>
-                            El participante autoriza a Sandía Production y aliados el uso de fotografías y videos capturados durante el evento con fines promocionales, y declara que los datos de registro y comprobante de pago reportados son verídicos y definitivos.
-                        </div>
-                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.84rem; color: #ffffff; font-weight: 600; font-family: 'Inter', sans-serif; text-transform: none; letter-spacing: 0;">
-                            <input type="checkbox" id="check-terminos-xmas" required style="width: 18px; height: 18px; accent-color: var(--xmas-neon); cursor: pointer; flex-shrink: 0;">
-                            Acepto los Términos, Condiciones y Descargo de Responsabilidad
-                        </label>
-                    </div>
-
-                    <button type="submit" id="btn-submit-xmas" class="xmas-submit-btn">
-                        Confirmar mi Registro 5K
-                    </button>
-
-                    <p class="xmas-form-note">
-                        Salida puntual a las 6:00 AM desde el C.C. Las Virtudes el jueves 24 de diciembre. Recomendamos llevar tu gorrito navideño para rodar juntos al mismo ritmo.
+                    <h3 style="font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.45rem; color: #ffffff; text-transform: uppercase; margin-bottom: 10px;">
+                        ¡Gracias por rodar en XMAS EASY RUN 5K!
+                    </h3>
+                    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.6; margin-bottom: 20px; text-align: center;">
+                        Las inscripciones y pagos para esta edición cerraron oficialmente. Si buscas nuestro próximo reto de cierre de año, ya está abierto el registro para la <strong>Última del Año 7K (31 de diciembre)</strong>.
                     </p>
-                </form>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+                        <a href="ultimadelano.html" class="btn-xmas-primary">Inscribirme en Última del Año 7K</a>
+                        <a href="index.html" class="btn-xmas-secondary">Volver al Inicio</a>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -1434,8 +1312,8 @@
         window.copyXmasPaymentData = copyXmasPaymentData;
         window.aplicarCuponXmas = () => aplicarCuponXmas(null);
 
-        // 3. ENVÍO OFICIAL A GOOGLE APPS SCRIPT DE SANDÍA PRODUCTION
-        const INSCRIPCIONES_XMAS_CERRADAS = false;
+        // 3. ENVÍO OFICIAL A GOOGLE APPS SCRIPT DE SANDÍA PRODUCTION (CANDADO 1 CERRADO)
+        const INSCRIPCIONES_XMAS_CERRADAS = true;
         const URL_APPS_SCRIPT_SANDIA = "https://script.google.com/macros/s/AKfycbyl4z2AEREoDCINfDc-3zLukIEafbXHRO88Lr5tinkRZGUTQsALCrRQJvNMd6hUycPE3A/exec";
 
         const formXmas = document.getElementById("form-xmas");

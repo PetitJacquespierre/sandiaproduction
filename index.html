@@ -871,19 +871,19 @@
             const pasadosContainer = document.getElementById('contenedor-pasados');
             if (!todosLosEventos || todosLosEventos.length === 0) return;
 
-            // Asegurar que XMAS EASY RUN 5K (evento propio Sandía) esté presente en el carrusel activo
-            const tieneXmas = todosLosEventos.some(e => {
+            // Asegurar que Última del Año 7K (evento activo propio Sandía) esté presente en el carrusel activo
+            const tieneUltima = todosLosEventos.some(e => {
                 const t = (e.titulo || '').toUpperCase();
-                return t.includes('XMAS') || t.includes('EASY RUN');
+                return t.includes('ULTIMA') || t.includes('ÚLTIMA') || t.includes('7K');
             });
-            if (!tieneXmas) {
+            if (!tieneUltima) {
                 todosLosEventos.push({
-                    titulo: "XMAS EASY RUN 5K",
-                    dia: "24",
+                    titulo: "Última del Año 7K",
+                    dia: "31",
                     mes: "DIC",
-                    ubicacion: "C.C. Las Virtudes / 6:00 AM",
-                    imagen: "xmaseasyrun.jpg",
-                    enlace: "xmaseasyrun.html",
+                    ubicacion: "El Rodeo • Frente al Club de Golf / 6:00 AM",
+                    imagen: "ultimadelano.jpg",
+                    enlace: "ultimadelano.html",
                     textoBoton: "Registrarme Ahora",
                     estado: "ACTIVO",
                     activo: "SI",
@@ -913,7 +913,15 @@
                     evento.destacado_index = false;
                 }
 
-                // Quitar Chivacoa del carrusel activo (solo queda XMAS Easy Run)
+                // Cerrar XMAS EASY RUN 5K (24 Dic) y pasarlo a eventos pasados
+                if (titUpper.includes('XMAS') || titUpper.includes('EASY RUN')) {
+                    evento.textoBoton = 'FINALIZADA 🏁';
+                    evento.estado = 'COMPLETADO';
+                    evento.activo = 'NO';
+                    evento.destacado_index = false;
+                }
+
+                // Quitar Chivacoa del carrusel activo
                 if (titUpper.includes('CHIVACOA') || titUpper.includes('CHINITA')) {
                     evento.estado = 'COMPLETADO';
                     evento.activo = 'NO';
@@ -1034,18 +1042,32 @@
             // Eventos locales destacados de respaldo (inmediatos sin esperas)
             const eventosLocalesFallback = [
                 {
-                    titulo: "XMAS EASY RUN 5K",
-                    dia: "24",
+                    titulo: "Última del Año 7K",
+                    dia: "31",
                     mes: "DIC",
-                    ubicacion: "C.C. Las Virtudes / 6:00 AM",
-                    imagen: "xmaseasyrun.jpg",
-                    enlace: "xmaseasyrun.html",
+                    ubicacion: "El Rodeo • Frente al Club de Golf / 6:00 AM",
+                    imagen: "ultimadelano.jpg",
+                    enlace: "ultimadelano.html",
                     textoBoton: "Registrarme Ahora",
                     estado: "ACTIVO",
                     activo: "SI",
                     categoria: "SANDIA",
                     orden: 0,
                     destacado_index: true
+                },
+                {
+                    titulo: "XMAS EASY RUN 5K",
+                    dia: "24",
+                    mes: "DIC",
+                    ubicacion: "C.C. Las Virtudes / 6:00 AM",
+                    imagen: "xmaseasyrun.jpg",
+                    enlace: "xmaseasyrun.html",
+                    textoBoton: "FINALIZADA 🏁",
+                    estado: "COMPLETADO",
+                    activo: "NO",
+                    categoria: "SANDIA",
+                    orden: 1,
+                    destacado_index: false
                 },
                 {
                     titulo: "5K Paraguaná Horror Story",

@@ -78,11 +78,11 @@
       "offers": {
         "@type": "Offer",
         "url": "https://www.sandiaproduction.com/ultimadelano.html",
-        "price": "5.00",
+        "price": "7.00",
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
         "validFrom": "2026-12-28T00:00:00-04:00",
-        "description": "Inscripción Oficial Última del Año 7K — $5 USD (Tasa BCV)"
+        "description": "Inscripción Oficial Última del Año 7K — $7 USD (Tasa BCV)"
       }
     }
     </script>
@@ -834,7 +834,7 @@
             <div class="ua-card">
                 <div class="ua-form-header">
                     <h2 class="ua-form-title">Formulario de Registro</h2>
-                    <span class="ua-price-badge" id="ua-badge-tarifa">Inscripción $5 USD</span>
+                    <span class="ua-price-badge" id="ua-badge-tarifa">Inscripción $7 USD</span>
                 </div>
 
                 <p class="ua-form-desc">
@@ -854,7 +854,7 @@
                     </div>
                     <div class="ua-ves-amount" id="ua-monto-ves">0,00<span class="ua-ves-currency">Bs</span></div>
                     <div class="ua-ves-sub" id="ua-detalle-usd">
-                        Equivalente a <strong>$5 USD</strong> (Tasa BCV Oficial: <span id="ua-tasa-bcv">0,00</span> Bs)
+                        Equivalente a <strong>$7 USD</strong> (Tasa BCV Oficial: <span id="ua-tasa-bcv">0,00</span> Bs)
                     </div>
                     <div class="ua-bank-details" id="ua-pago-datos">
                         <div><strong>Banco:</strong> <span id="ua-pago-banco">PROVINCIAL (0108)</span></div>
@@ -1062,8 +1062,8 @@
         setInterval(updateUaCountdown, 1000);
         updateUaCountdown();
 
-        // 2. PRECIO BASE ($5 USD - PENDIENTE CONFIRMACIÓN DEL CLIENTE), CUPONES FIRESTORE Y BCV EN VIVO
-        const PRECIO_BASE_ULTIMA_USD = 5;
+        // 2. PRECIO BASE ($7 USD BCV), CUPONES FIRESTORE Y BCV EN VIVO
+        const PRECIO_BASE_ULTIMA_USD = 7;
         const URL_API_BCV = "/api/bcv";
         let tasaRespaldoUa = 939.92;
 
@@ -1364,7 +1364,7 @@
                 const tarifaLabel = cuponUaActivo ? `Cupón ${cuponUaActivo} $${usdFinal}` : `General $${usdFinal}`;
                 const payload = {
                     evento: "Ultima del Ano 7K",
-                    pestana: "Ultima 7K",
+                    pestana: "Última 7K",
                     cedula: cedula,
                     nombre: nombre,
                     telefono: telefono,
