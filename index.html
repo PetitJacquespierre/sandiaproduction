@@ -934,6 +934,10 @@
                 }
 
                 let clickAction = evento.enlace && evento.enlace.startsWith('http') ? `window.open('${evento.enlace}', '_blank')` : (evento.enlace ? `window.location.href='${evento.enlace}'` : `alert('Más información próximamente...')`);
+                const btnUpper = (evento.textoBoton || '').toUpperCase();
+                if (btnUpper.includes('AGOTAD') || btnUpper.includes('CERRAD')) {
+                    clickAction = `alert('Las inscripciones para este evento han cerrado oficialmente.')`;
+                }
 
                 const esActivo = (evento.estado === "ACTIVO" || evento.activo === "SI");
                 const esCompletado = (evento.estado === "COMPLETADO" || evento.activo === "NO");

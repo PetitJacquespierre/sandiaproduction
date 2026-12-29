@@ -548,8 +548,12 @@
 
             let htmlBoton = '';
 
-            if (!esCompletado) {
-                // SOLO LAS ACTIVAS (SANTA RUN Y CHIVACOA 10K) -> BOTÓN ROJO DE SANDÍA
+            const esCerrado = textoBtn.toUpperCase().includes('CERRAD') || textoBtn.toUpperCase().includes('AGOTAD');
+
+            if (!esCompletado && esCerrado) {
+                htmlBoton = `<span class="btn-outline" style="opacity: 0.75; cursor: not-allowed; width: 100%; text-align: center; border-color: rgba(230, 32, 53, 0.45); color: #ff4d63; background: rgba(230, 32, 53, 0.12); font-weight: 800;">🔒 ${textoBtn}</span>`;
+            } else if (!esCompletado) {
+                // SOLO LAS ACTIVAS -> BOTÓN ROJO DE SANDÍA
                 const isExternal = enlaceUrl.startsWith('http://') || enlaceUrl.startsWith('https://');
                 const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
                 htmlBoton = `<a href="${enlaceUrl || '#'}" ${targetAttr} class="btn-sandia-general" style="width: 100%; text-align: center; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(230, 32, 53, 0.4);">${textoBtn || 'INSCRIBIRME'}</a>`;
@@ -575,7 +579,7 @@
                     </div>
                     <div class="info-box">
                         <div class="etiquetas-container">
-                            ${esCompletado ? '<span class="etiqueta" style="background: rgba(255,255,255,0.06); color: #888; border: 1px solid rgba(255,255,255,0.12);">🏁 FINALIZADO</span>' : '<span class="etiqueta" style="background: rgba(230, 32, 53, 0.2); color: #ff334b; border: 1px solid rgba(230, 32, 53, 0.4);">🔥 ACTIVO</span>'}
+                            ${esCompletado ? '<span class="etiqueta" style="background: rgba(255,255,255,0.06); color: #888; border: 1px solid rgba(255,255,255,0.12);">🏁 FINALIZADO</span>' : (esCerrado ? '<span class="etiqueta" style="background: rgba(230, 32, 53, 0.16); color: #ff4d63; border: 1px solid rgba(230, 32, 53, 0.4);">🔒 CERRADO</span>' : '<span class="etiqueta" style="background: rgba(230, 32, 53, 0.2); color: #ff334b; border: 1px solid rgba(230, 32, 53, 0.4);">🔥 ACTIVO</span>')}
                             ${isSandia ? '<span class="etiqueta" style="background: rgba(230, 32, 53, 0.2); color: #ff334b; border: 1px solid rgba(230, 32, 53, 0.4);">🍉 SANDÍA</span>' : ''}
                             <span class="etiqueta ${claseEtiqueta}">${evento.etiqueta || (cat.toUpperCase())}</span>
                         </div>
