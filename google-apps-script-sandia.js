@@ -134,7 +134,7 @@ function doPost(e) {
 
     // 🔒 CANDADO 2 (BACKEND APPS SCRIPT) PARA ÚLTIMA DEL AÑO 7K (PESTAÑA Ultima 7K)
     if (nombrePestana === "Ultima 7K") {
-      var INSCRIPCIONES_ULTIMA_CERRADAS = false;
+      var INSCRIPCIONES_ULTIMA_CERRADAS = true;
       if (INSCRIPCIONES_ULTIMA_CERRADAS) {
         return ContentService.createTextOutput(JSON.stringify({
           "status": "closed",

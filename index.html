@@ -884,7 +884,7 @@
                     ubicacion: "El Rodeo • Frente al Club de Golf / 6:00 AM",
                     imagen: "ultimadelano.jpg",
                     enlace: "ultimadelano.html",
-                    textoBoton: "Registrarme Ahora",
+                    textoBoton: "CUPOS AGOTADOS 🔒",
                     estado: "ACTIVO",
                     activo: "SI",
                     categoria: "SANDIA",
@@ -911,6 +911,11 @@
                     evento.estado = 'COMPLETADO';
                     evento.activo = 'NO';
                     evento.destacado_index = false;
+                }
+
+                // Cerrar inscripciones de Última del Año 7K en el carrusel
+                if (titUpper.includes('ULTIMA') || titUpper.includes('ÚLTIMA') || titUpper.includes('7K')) {
+                    evento.textoBoton = 'CUPOS AGOTADOS 🔒';
                 }
 
                 // Cerrar XMAS EASY RUN 5K (24 Dic) y pasarlo a eventos pasados
@@ -1048,7 +1053,7 @@
                     ubicacion: "El Rodeo • Frente al Club de Golf / 6:00 AM",
                     imagen: "ultimadelano.jpg",
                     enlace: "ultimadelano.html",
-                    textoBoton: "Registrarme Ahora",
+                    textoBoton: "CUPOS AGOTADOS 🔒",
                     estado: "ACTIVO",
                     activo: "SI",
                     categoria: "SANDIA",

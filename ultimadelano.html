@@ -87,7 +87,7 @@
         "url": "https://www.sandiaproduction.com/ultimadelano.html",
         "price": "7.00",
         "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
+        "availability": "https://schema.org/SoldOut",
         "validFrom": "2026-12-28T00:00:00-04:00",
         "description": "Inscripción Oficial Última del Año 7K — $7 USD (Tasa BCV)"
       }
@@ -743,9 +743,9 @@
 
     <!-- HERO SECTION -->
     <header class="ua-hero">
-        <div class="ua-status-pill">
-            <span class="ua-pulse-dot"></span>
-            CIERRE DE AÑO • 31 DE DICIEMBRE • 6:00 AM
+        <div class="ua-status-pill" style="background: rgba(230, 32, 53, 0.12); border-color: rgba(230, 32, 53, 0.45); color: var(--ua-red);">
+            <span class="ua-pulse-dot" style="background: var(--ua-red); box-shadow: 0 0 10px var(--ua-red);"></span>
+            INSCRIPCIONES CERRADAS • 31 DE DICIEMBRE • 6:00 AM
         </div>
 
         <h1 class="ua-hero-title">
@@ -773,7 +773,7 @@
         </div>
 
         <div class="ua-hero-actions">
-            <a href="#registro" class="btn-ua-primary">Registrarme Ahora</a>
+            <a href="#registro" class="btn-ua-primary">Inscripciones Cerradas</a>
             <a href="#detalles" class="btn-ua-secondary">Ver Ruta y Detalles</a>
         </div>
     </header>
@@ -836,157 +836,33 @@
             </div>
         </aside>
 
-        <!-- COLUMNA DERECHA: FORMULARIO DE REGISTRO -->
+        <!-- COLUMNA DERECHA: INSCRIPCIONES CERRADAS / CUPOS AGOTADOS (TRIPLE CANDADO) -->
         <section id="registro">
             <div class="ua-card">
                 <div class="ua-form-header">
-                    <h2 class="ua-form-title">Formulario de Registro</h2>
-                    <span class="ua-price-badge" id="ua-badge-tarifa">Inscripción $7 USD</span>
+                    <h2 class="ua-form-title">Inscripciones Cerradas</h2>
+                    <span class="ua-price-badge" id="ua-badge-tarifa" style="color: var(--ua-red); border-color: rgba(230, 32, 53, 0.45); background: rgba(230, 32, 53, 0.12);">Cupos Agotados</span>
                 </div>
 
-                <p class="ua-form-desc">
-                    Completa tu inscripción oficial en la Última del Año 7K a tasa oficial BCV. Realiza tu Pago Móvil y reporta la referencia abajo.
-                </p>
-
-                <!-- BANNER EXCLUSIVO VIP / COMUNIDAD (SOLO VISIBLE CON LINK VIP) -->
-                <div id="ua-vip-banner" style="display: none; background: rgba(251, 191, 36, 0.12); border: 1px solid var(--ua-gold); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 800; color: var(--ua-gold); letter-spacing: 0.6px;">
-                    TARIFA ESPECIAL ACTIVADA
-                </div>
-
-                <!-- CALCULADORA BCV EN VIVO Y DATOS DE PAGO MÓVIL -->
-                <div class="ua-bcv-box" id="ua-rate-box">
-                    <div class="ua-bcv-top">
-                        <span class="ua-bcv-label">Datos de Pago Móvil (BCV)</span>
-                        <button type="button" class="ua-copy-btn" onclick="copyUaPaymentData()">Copiar Datos de Pago</button>
+                <div style="background: rgba(230, 32, 53, 0.08); border: 1px solid rgba(230, 32, 53, 0.35); border-radius: 16px; padding: 28px 22px; text-align: center; margin-bottom: 18px;">
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ua-red); margin-bottom: 10px;">
+                        Registro Oficial Cerrado • 31 Dic 2026
                     </div>
-                    <div class="ua-ves-amount" id="ua-monto-ves">0,00<span class="ua-ves-currency">Bs</span></div>
-                    <div class="ua-ves-sub" id="ua-detalle-usd">
-                        Equivalente a <strong>$7 USD</strong> (Tasa BCV Oficial: <span id="ua-tasa-bcv">0,00</span> Bs)
-                    </div>
-                    <div class="ua-bank-details" id="ua-pago-datos">
-                        <div><strong>Banco:</strong> <span id="ua-pago-banco">PROVINCIAL (0108)</span></div>
-                        <div><strong>Cédula / RIF:</strong> <span id="ua-pago-cedula">18.698.675</span></div>
-                        <div><strong>Teléfono:</strong> <span id="ua-pago-tlf">0412-6574354</span></div>
-                    </div>
-                </div>
-
-                <form id="form-ultima-ano">
-                    <!-- CAMPO TRAMPA HONEYPOT ANTI-SPAM -->
-                    <div class="form-honeypot" aria-hidden="true" style="display:none !important;">
-                        <label for="gotcha-ua">No llenar este campo</label>
-                        <input type="text" name="_gotcha" id="gotcha-ua" tabindex="-1" autocomplete="off">
-                    </div>
-
-                    <div class="ua-form-group">
-                        <label for="ua-cedula">Cédula de Identidad o Pasaporte</label>
-                        <input type="text" id="ua-cedula" name="cedula" class="ua-input" placeholder="Ej. 18698675" required>
-                    </div>
-
-                    <div class="ua-form-group">
-                        <label for="ua-nombre">Nombre y Apellido Completos</label>
-                        <input type="text" id="ua-nombre" name="nombre" class="ua-input" placeholder="Ej. Juan Pérez" required>
-                    </div>
-
-                    <div class="ua-form-row">
-                        <div class="ua-form-group">
-                            <label for="ua-telefono">Número de WhatsApp</label>
-                            <input type="tel" id="ua-telefono" name="telefono" class="ua-input" placeholder="Ej. 04141234567" required>
-                        </div>
-
-                        <div class="ua-form-group">
-                            <label for="ua-email">Correo Electrónico</label>
-                            <input type="email" id="ua-email" name="email" class="ua-input" placeholder="juan@email.com" required>
-                        </div>
-                    </div>
-
-                    <div class="ua-form-group">
-                        <label for="ua-team">¿Perteneces a algún Team o Club?</label>
-                        <select id="ua-team" name="team" class="ua-input" required>
-                            <option value="" disabled selected>Selecciona tu Team o Club...</option>
-                            <option value="RUNFREE">RUNFREE Social Team</option>
-                            <option value="GSG GoldStarsGym">GSG GoldStarsGym</option>
-                            <option value="FalcónFit">FalcónFit</option>
-                            <option value="Runners PF">Runners PF</option>
-                            <option value="Ferresport">Ferresport</option>
-                            <option value="TeamFS">TeamFS</option>
-                            <option value="Club Tao">Club Tao</option>
-                            <option value="Marian Fitness">Marian Fitness</option>
-                            <option value="Forza Deportiva Panamá">Forza Deportiva Panamá</option>
-                            <option value="Fundación Cuerpo y Mente">Fundación Cuerpo y Mente</option>
-                            <option value="Global Sistech Consumible">Global Sistech Consumible</option>
-                            <option value="Independiente">Independiente</option>
-                            <option value="OTRO">Otro (Especificar mi club)</option>
-                        </select>
-                        <div id="ua-team-otro-wrap" style="display: none; margin-top: 10px;">
-                            <input type="text" id="ua-team-otro" name="team_otro" class="ua-input" placeholder="Escribe el nombre de tu Team o Club">
-                        </div>
-                    </div>
-
-                    <!-- CUPÓN DE DESCUENTO / CORTESÍA (SOLO VISIBLE CON LINK VIP VÁLIDO, NO EDITABLE) -->
-                    <div id="ua-cupon-box" style="display: none; background: rgba(251, 191, 36, 0.06); border: 1px dashed rgba(251, 191, 36, 0.4); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px;">
-                        <label for="ua-input-cupon" style="font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700; color: #fff; margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: 0.8px;">
-                            Cupón de Descuento Aplicado (No editable)
-                        </label>
-                        <div style="display: flex; gap: 8px; align-items: center;">
-                            <input type="text" id="ua-input-cupon" name="cupon" class="ua-input" readonly style="text-transform: uppercase; font-family: 'JetBrains Mono', monospace; font-weight: 800; letter-spacing: 1px; color: var(--ua-gold); background: rgba(251, 191, 36, 0.08); border-color: rgba(251, 191, 36, 0.35); cursor: not-allowed;">
-                            <span id="ua-cupon-badge-lock" style="background: var(--ua-gold); color: #050a15; font-family: 'JetBrains Mono', monospace; font-weight: 800; border-radius: 10px; padding: 13px 14px; text-transform: uppercase; font-size: 0.76rem; white-space: nowrap; user-select: none;">
-                                APLICADO
-                            </span>
-                        </div>
-                        <div id="ua-cupon-msg" style="font-size: 0.8rem; margin-top: 8px; display: none; font-weight: 600;"></div>
-                    </div>
-
-                    <div id="ua-seccion-pago">
-                        <div class="ua-form-row">
-                            <div class="ua-form-group">
-                                <label for="ua-metodo-pago">Método de Pago</label>
-                                <select id="ua-metodo-pago" name="metodo_pago" class="ua-input" required>
-                                    <option value="Pago Móvil" selected>Pago Móvil</option>
-                                    <option value="Efectivo Divisas">Efectivo Divisas ($)</option>
-                                    <option value="USDT">USDT (Binance)</option>
-                                </select>
-                            </div>
-
-                            <div class="ua-form-group">
-                                <label for="ua-referencia">Número de Referencia</label>
-                                <input type="text" id="ua-referencia" name="referencia_ref" class="ua-input" placeholder="Últimos 6 dígitos o 'Efectivo'" required>
-                            </div>
-                        </div>
-
-                        <div class="ua-form-group">
-                            <label for="ua-monto">Monto Exacto a Pagar (BCV Oficial — No editable)</label>
-                            <input type="text" id="ua-monto" name="monto_pago" class="ua-input" placeholder="0,00 Bs" readonly required style="font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--ua-gold); background: rgba(251, 191, 36, 0.08); border-color: rgba(251, 191, 36, 0.35); cursor: not-allowed;">
-                        </div>
-                    </div>
-
-                    <!-- TÉRMINOS Y CONDICIONES -->
-                    <div class="ua-form-group" style="margin-top: 18px; margin-bottom: 20px;">
-                        <label style="font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700; color: #fff; margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: 0.8px;">
-                            Términos, Condiciones y Descargo de Responsabilidad
-                        </label>
-                        <div style="background: rgba(5, 10, 21, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 14px; max-height: 140px; overflow-y: auto; font-size: 0.78rem; line-height: 1.55; color: #cbd5e1; margin-bottom: 12px; text-align: justify; hyphens: none;">
-                            <strong style="color: #fff;">1. Naturaleza del Evento y Aptitud Física:</strong><br>
-                            El participante declara que se inscribe de manera voluntaria en el evento deportivo <strong>"Última del Año 7K — Rumbo al 2027"</strong>, pautado para el 31 de diciembre de 2026 a las 6:00 AM desde El Rodeo (frente al Club de Golf), organizado por Sandía Production y aliados.<br>
-                            El participante garantiza encontrarse en óptimas condiciones físicas y médicas para recorrer 7 kilómetros en ruta urbana, asumiendo los riesgos propios de la actividad deportiva al aire libre.<br><br>
-                            <strong style="color: #fff;">2. Menores de Edad y Convivencia:</strong><br>
-                            Todo menor de edad deberá asistir acompañado y bajo la supervisión directa de su representante legal durante toda la ruta. Los corredores se comprometen a mantener el respeto, las normas de seguridad vial y las indicaciones del equipo organizador.<br><br>
-                            <strong style="color: #fff;">3. Derechos de Imagen y Veracidad de Pago:</strong><br>
-                            El participante autoriza a Sandía Production y aliados el uso de fotografías y videos capturados durante el evento con fines promocionales, y declara que los datos de registro y comprobante de pago reportados son verídicos y definitivos.
-                        </div>
-                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.84rem; color: #ffffff; font-weight: 600; font-family: 'Inter', sans-serif; text-transform: none; letter-spacing: 0;">
-                            <input type="checkbox" id="check-terminos-ua" required style="width: 18px; height: 18px; accent-color: var(--ua-gold); cursor: pointer; flex-shrink: 0;">
-                            Acepto los Términos, Condiciones y Descargo de Responsabilidad
-                        </label>
-                    </div>
-
-                    <button type="submit" id="btn-submit-ua" class="ua-submit-btn">
-                        Confirmar mi Registro 7K
-                    </button>
-
-                    <p class="ua-form-note">
-                        Salida puntual a las 6:00 AM desde El Rodeo (frente al Club de Golf) el jueves 31 de diciembre. Incluye Medalla Finisher, Hidratación y After Run rumbo al 2027.
+                    <h3 style="font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.45rem; color: #ffffff; text-transform: uppercase; margin-bottom: 10px;">
+                        ¡Cupos Completados para la Última del Año 7K!
+                    </h3>
+                    <p style="color: #cbd5e1; font-size: 0.94rem; line-height: 1.6; margin-bottom: 20px; text-align: center;">
+                        Las inscripciones y pagos para esta edición han cerrado oficialmente. Nos vemos el <strong>31 de diciembre a las 6:00 AM</strong> en El Rodeo (frente al Club de Golf) para despedir el 2026 rumbo al 2027.
                     </p>
-                </form>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+                        <a href="https://www.instagram.com/runfreest/" target="_blank" rel="noopener" class="btn-ua-primary">Seguir a @runfreest</a>
+                        <a href="index.html" class="btn-ua-secondary">Volver al Inicio</a>
+                    </div>
+                </div>
+
+                <p class="ua-form-note" style="text-align: center;">
+                    Por seguridad de los corredores, los datos de pago y formulario han sido deshabilitados tras el cierre oficial de cupos.
+                </p>
             </div>
         </section>
     </main>
@@ -1299,8 +1175,8 @@
         window.cerrarModalUa = cerrarModalUa;
         window.copyUaPaymentData = copyUaPaymentData;
 
-        // 3. ENVÍO OFICIAL A GOOGLE APPS SCRIPT DE SANDÍA PRODUCTION
-        const INSCRIPCIONES_UA_CERRADAS = false;
+        // 3. ENVÍO OFICIAL A GOOGLE APPS SCRIPT DE SANDÍA PRODUCTION (CANDADO 1 CERRADO)
+        const INSCRIPCIONES_UA_CERRADAS = true;
         const URL_APPS_SCRIPT_SANDIA = "https://script.google.com/macros/s/AKfycbyl4z2AEREoDCINfDc-3zLukIEafbXHRO88Lr5tinkRZGUTQsALCrRQJvNMd6hUycPE3A/exec";
 
         const formUa = document.getElementById("form-ultima-ano");
